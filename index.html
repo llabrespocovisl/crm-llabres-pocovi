@@ -27,7 +27,7 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Selecciona tu Usuario</label>
                     <select id="login-user" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500">
                         <optgroup label="Administración & Dirección">
-                            <option value="noelia">Noelia (Administración - Total)</option>
+                            <option value="noelia">Noelia (Administración - Total Privado)</option>
                             <option value="jefe">Gerencia / Jefe (Solo Consulta)</option>
                         </optgroup>
                         <optgroup label="Operarios y Conductores">
@@ -57,10 +57,9 @@
         </div>
     </div>
 
-    <!-- Sidebar Estilo Atrio / Llabrés Pocoví -->
+    <!-- Sidebar -->
     <aside class="w-64 bg-[#0F1410] text-slate-300 flex flex-col justify-between select-none border-r border-slate-900 shrink-0">
         <div class="overflow-y-auto">
-            <!-- Header Logo -->
             <div class="p-5 border-b border-slate-900 flex items-center space-x-3">
                 <img src="logo.png" alt="Llabrés Pocoví" class="w-9 h-9 object-contain rounded-lg bg-white p-1 shadow" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
                 <div id="fallback-icon" class="bg-[#FACC15] text-[#0F1410] p-2 rounded-xl font-bold shadow hidden items-center justify-center">
@@ -72,13 +71,11 @@
                 </div>
             </div>
 
-            <!-- Menú de Navegación -->
             <nav class="p-3 space-y-1 text-xs font-medium" id="app-nav">
                 <!-- Dinámico por rol -->
             </nav>
         </div>
 
-        <!-- Footer / Usuario -->
         <div class="p-4 border-t border-slate-900 bg-slate-900/40">
             <div class="flex items-center justify-between">
                 <div class="truncate pr-2">
@@ -114,17 +111,17 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Vehículos y Pólizas</p>
-                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-polizas">15</h3>
+                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-polizas">9</h3>
                         <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-shield-check mr-1"></i> Seguros AXA Activos</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Asegurado Anual</p>
-                        <h3 class="text-3xl font-extrabold text-amber-600 mt-2" id="kpi-total-importe">18.428,29 €</h3>
+                        <h3 class="text-3xl font-extrabold text-amber-600 mt-2" id="kpi-total-importe">14.156,71 €</h3>
                         <p class="text-xs font-semibold text-slate-500 mt-1">Flota y Responsabilidad Civil</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pendiente de Pago</p>
-                        <h3 class="text-3xl font-extrabold text-rose-600 mt-2" id="kpi-total-pendiente">8.847,56 €</h3>
+                        <h3 class="text-3xl font-extrabold text-rose-600 mt-2" id="kpi-total-pendiente">6.353,19 €</h3>
                         <p class="text-xs font-semibold text-slate-500 mt-1">Fraccionamientos vigentes</p>
                     </div>
                 </div>
@@ -164,20 +161,19 @@
                 </div>
             </div>
 
-            <!-- Vista Vehículos (Estilo exacto de referencia) -->
+            <!-- Vista Vehículos -->
             <div id="view-vehiculos" class="hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">RECURSOS</span>
-                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Vehículos</h3>
-                        <p class="text-xs text-slate-500 mt-1">Camiones, furgonetas y maquinaria que asignas en los partes de horas y seguros.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Vehículos y Seguros</h3>
+                        <p class="text-xs text-slate-500 mt-1">Camiones, furgonetas, maquinaria y control de pagos fraccionados AXA.</p>
                     </div>
                     <button onclick="openModal()" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow admin-only">
                         <i class="fa-solid fa-plus mr-1.5"></i> Nuevo vehículo
                     </button>
                 </div>
 
-                <!-- Buscador de Vehículos -->
                 <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex gap-3">
                     <div class="relative flex-1">
                         <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
@@ -192,7 +188,6 @@
                     </div>
                 </div>
 
-                <!-- Tabla Detallada Estilo Hoja de Cálculo con Plazos -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -219,6 +214,48 @@
                 </div>
             </div>
 
+            <!-- Vista Privada de Operarios (Tarifas y Pluses Internos) -->
+            <div id="view-operarios-privado" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-widest"><i class="fa-solid fa-lock mr-1"></i> ZONA PRIVADA Y CONFIDENCIAL</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Control de Operarios y Precios (Horas Extras)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Tarifas internas, precios por hora extra y pluses. Acceso exclusivo de administración.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-white uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Código Operario[cite: 13]</th>
+                                    <th class="p-3.5 font-bold">Operario[cite: 13]</th>
+                                    <th class="p-3.5 font-bold text-right">Precio Hora Extra[cite: 13]</th>
+                                    <th class="p-3.5 font-bold text-right">Plus[cite: 13]</th>
+                                    <th class="p-3.5 font-bold text-center">Parte Horas[cite: 13]</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.01[cite: 13]</td><td class="p-3.5">FRAN[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.02[cite: 13]</td><td class="p-3.5">JOAN D. ORELL MORENO[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">11,00 €[cite: 13]</td><td class="p-3.5 text-right font-semibold text-emerald-600">50,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.03[cite: 13]</td><td class="p-3.5">JUAN FERNANDEZ[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.04[cite: 13]</td><td class="p-3.5">TOMEU PONCE[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">13,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.05[cite: 13]</td><td class="p-3.5">TONI COLL[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">12,00 €[cite: 13]</td><td class="p-3.5 text-right font-semibold text-emerald-600">147,00 €[cite: 13]</td><td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-rose-100 text-rose-800 rounded font-bold">NO[cite: 13]</span></td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.06[cite: 13]</td><td class="p-3.5">TONI RAMIS[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">11,00 €[cite: 13]</td><td class="p-3.5 text-right font-semibold text-emerald-600">50,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.07[cite: 13]</td><td class="p-3.5">HIBRA[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.08[cite: 13]</td><td class="p-3.5">SERING[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">13,00 €[cite: 13]</td><td class="p-3.5 text-right font-semibold text-emerald-600">188,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.09[cite: 13]</td><td class="p-3.5">JUNIOR[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.10[cite: 13]</td><td class="p-3.5">MARCELL[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.11[cite: 13]</td><td class="p-3.5">MARCK YBES[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.12[cite: 13]</td><td class="p-3.5">JUAN LEON[cite: 13]</td><td class="p-3.5 text-right font-bold text-slate-900">10,00 €[cite: 13]</td><td class="p-3.5 text-right">0,00 €[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                                <tr class="hover:bg-slate-50"><td class="p-3.5 font-bold">OP.13[cite: 13]</td><td class="p-3.5">PEDRO CHOFER[cite: 13]</td><td class="p-3.5 text-right text-slate-400">Sin asignar[cite: 13]</td><td class="p-3.5 text-right text-slate-400">Sin asignar[cite: 13]</td><td class="p-3.5 text-center">--</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Vista Obras y Clientes -->
             <div id="view-obras" class="hidden space-y-6">
                 <div>
@@ -235,7 +272,7 @@
         </div>
     </main>
 
-    <!-- Modal para Añadir / Editar Vehículo y Plazos -->
+    <!-- Modal Vehículo -->
     <div id="vehiculo-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 p-6 rounded-2xl w-full max-w-xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <h3 class="text-base font-bold text-slate-900" id="modal-title">Añadir Nuevo Vehículo y Póliza</h3>
@@ -264,77 +301,25 @@
 
                 <div class="border-t border-slate-200 pt-3 mt-2">
                     <p class="font-bold text-slate-800 mb-2">Desglose de Pagos Fraccionados (AXA)</p>
-                    
                     <div class="grid grid-cols-3 gap-2 mb-2 bg-slate-50 p-2 rounded-lg">
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">1º Pago (€)</label>
-                            <input type="number" step="0.01" id="p1-imp" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Estado 1</label>
-                            <select id="p1-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]">
-                                <option value="PAGADO">PAGADO</option>
-                                <option value="PENDIENTE">PENDIENTE</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Fecha 1</label>
-                            <input type="text" id="p1-fec" placeholder="10/10/2026" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">1º Pago (€)</label><input type="number" step="0.01" id="p1-imp" class="w-full bg-white border border-slate-300 rounded p-1"></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Estado 1</label><select id="p1-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]"><option value="PAGADO">PAGADO</option><option value="PENDIENTE">PENDIENTE</option></select></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Fecha 1</label><input type="text" id="p1-fec" placeholder="10/10/2026" class="w-full bg-white border border-slate-300 rounded p-1"></div>
                     </div>
-
                     <div class="grid grid-cols-3 gap-2 mb-2 bg-slate-50 p-2 rounded-lg">
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">2º Pago (€)</label>
-                            <input type="number" step="0.01" id="p2-imp" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Estado 2</label>
-                            <select id="p2-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]">
-                                <option value="PENDIENTE">PENDIENTE</option>
-                                <option value="PAGADO">PAGADO</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Fecha 2</label>
-                            <input type="text" id="p2-fec" placeholder="10/01/2027" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">2º Pago (€)</label><input type="number" step="0.01" id="p2-imp" class="w-full bg-white border border-slate-300 rounded p-1"></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Estado 2</label><select id="p2-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]"><option value="PENDIENTE">PENDIENTE</option><option value="PAGADO">PAGADO</option></select></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Fecha 2</label><input type="text" id="p2-fec" placeholder="10/01/2027" class="w-full bg-white border border-slate-300 rounded p-1"></div>
                     </div>
-
                     <div class="grid grid-cols-3 gap-2 mb-2 bg-slate-50 p-2 rounded-lg">
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">3º Pago (€)</label>
-                            <input type="number" step="0.01" id="p3-imp" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Estado 3</label>
-                            <select id="p3-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]">
-                                <option value="PENDIENTE">PENDIENTE</option>
-                                <option value="PAGADO">PAGADO</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Fecha 3</label>
-                            <input type="text" id="p3-fec" placeholder="--" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">3º Pago (€)</label><input type="number" step="0.01" id="p3-imp" class="w-full bg-white border border-slate-300 rounded p-1"></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Estado 3</label><select id="p3-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]"><option value="PENDIENTE">PENDIENTE</option><option value="PAGADO">PAGADO</option></select></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Fecha 3</label><input type="text" id="p3-fec" placeholder="--" class="w-full bg-white border border-slate-300 rounded p-1"></div>
                     </div>
-
                     <div class="grid grid-cols-3 gap-2 mb-2 bg-slate-50 p-2 rounded-lg">
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">4º Pago (€)</label>
-                            <input type="number" step="0.01" id="p4-imp" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Estado 4</label>
-                            <select id="p4-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]">
-                                <option value="PENDIENTE">PENDIENTE</option>
-                                <option value="PAGADO">PAGADO</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-600 text-[10px]">Fecha 4</label>
-                            <input type="text" id="p4-fec" placeholder="--" class="w-full bg-white border border-slate-300 rounded p-1">
-                        </div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">4º Pago (€)</label><input type="number" step="0.01" id="p4-imp" class="w-full bg-white border border-slate-300 rounded p-1"></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Estado 4</label><select id="p4-est" class="w-full bg-white border border-slate-300 rounded p-1 text-[10px]"><option value="PENDIENTE">PENDIENTE</option><option value="PAGADO">PAGADO</option></select></div>
+                        <div><label class="block font-semibold text-slate-600 text-[10px]">Fecha 4</label><input type="text" id="p4-fec" placeholder="--" class="w-full bg-white border border-slate-300 rounded p-1"></div>
                     </div>
                 </div>
 
@@ -501,6 +486,9 @@
                     <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
                     </button>
+                    <button onclick="switchView('operarios-privado')" id="nav-operarios-privado" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-users-gear w-4"></i><span>Operarios (Privado)</span>
+                    </button>
                     <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-building w-4"></i><span>Obras y Clientes</span>
                     </button>
@@ -517,6 +505,9 @@
                     <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
                     </button>
+                    <button onclick="switchView('operarios-privado')" id="nav-operarios-privado" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-users-gear w-4"></i><span>Operarios (Privado)</span>
+                    </button>
                     <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-building w-4"></i><span>Obras y Clientes</span>
                     </button>
@@ -530,7 +521,7 @@
         }
 
         function switchView(viewName) {
-            ['resumen', 'albaranes', 'partes', 'vehiculos', 'obras'].forEach(v => {
+            ['resumen', 'albaranes', 'partes', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
