@@ -110,9 +110,9 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Última Factura Emitida</p>
-                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2">188-26</h3>
-                        <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-file-invoice mr-1"></i> Serie activa 2026</p>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Facturado</p>
+                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-facturado">1.023.883,30 €</h3>
+                        <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-file-invoice mr-1"></i> Serie activa -26</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Asegurado Anual</p>
@@ -127,37 +127,65 @@
                 </div>
             </div>
 
-            <!-- Vista Albaranes -->
-            <div id="view-albaranes" class="hidden space-y-6">
-                <div>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">REGISTRO</span>
-                    <h3 class="text-2xl font-bold text-slate-900 mt-1">Albaranes</h3>
-                    <p class="text-xs text-slate-500 mt-1">Sube albaranes en foto o regístralos manualmente.</p>
-                </div>
-                <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm text-center">
-                    <i class="fa-solid fa-camera text-4xl text-amber-500 mb-3"></i>
-                    <h4 class="text-base font-bold text-slate-800 mb-1">Subir Albarán por Foto o Archivo</h4>
-                    <p class="text-xs text-slate-500 mb-4">Haz una foto con el móvil o arrastra el documento del albarán.</p>
-                    <button onclick="alert('Abriendo cámara o explorador de archivos...')" class="bg-[#0F1410] text-[#FACC15] px-5 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
-                        <i class="fa-solid fa-plus mr-1.5"></i> Nuevo Albarán
-                    </button>
-                </div>
-            </div>
-
-            <!-- Vista Facturación Legal (Estilo exacto solicitado) -->
+            <!-- Vista Facturación (Listado exacto estilo Cegid Billage) -->
             <div id="view-facturas" class="hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CONTABILIDAD Y VENTAS</span>
-                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Crear Factura Legal</h3>
-                        <p class="text-xs text-slate-500 mt-1">Emisión de facturas con serie -26 y sincronización con base de datos de clientes.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Facturas Emitidas</h3>
+                        <p class="text-xs text-slate-500 mt-1">Listado oficial con el histórico de facturas y control de cobros.</p>
+                    </div>
+                    <button onclick="switchView('crear-factura')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
+                        <i class="fa-solid fa-plus mr-1.5"></i> Crear Factura
+                    </button>
+                </div>
+
+                <!-- Buscador de Facturas -->
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                        <input type="text" id="filter-facturas" placeholder="Buscar por número, cliente..." onkeyup="renderFacturasTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-amber-500">
                     </div>
                 </div>
 
-                <!-- Formulario de Creación de Factura -->
+                <!-- Tabla de Facturas -->
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900 text-white uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Número</th>
+                                    <th class="p-3.5 font-bold">Fecha</th>
+                                    <th class="p-3.5 font-bold">Cliente</th>
+                                    <th class="p-3.5 font-bold">Categoría</th>
+                                    <th class="p-3.5 font-bold text-center">Estado</th>
+                                    <th class="p-3.5 font-bold text-right">Base (€)</th>
+                                    <th class="p-3.5 font-bold text-right">Total (€)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="facturas-tbody" class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
+                                <!-- Dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Crear Factura -->
+            <div id="view-crear-factura" class="hidden space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">NUEVA EMISIÓN</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Crear Factura Legal</h3>
+                        <p class="text-xs text-slate-500 mt-1">Emisión de facturas con serie -26 y sincronización con base de datos de clientes.</p>
+                    </div>
+                    <button onclick="switchView('facturas')" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition text-xs">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Volver al Listado
+                    </button>
+                </div>
+
                 <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-6">
                     <form onsubmit="saveFactura(event)" class="space-y-6 text-xs">
-                        <!-- Cabecera de Factura -->
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                             <div class="md:col-span-2">
                                 <label class="block font-semibold text-slate-700 mb-1">Cliente *</label>
@@ -165,7 +193,6 @@
                                     <input type="text" id="fact-cliente" placeholder="Escribe las 4 primeras letras del cliente..." oninput="filtrarClientes(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium focus:outline-none focus:border-amber-500" required autocomplete="off">
                                     <div id="clientes-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto hidden z-20"></div>
                                 </div>
-                                <p class="text-[10px] text-slate-400 mt-1">Selecciona un cliente existente o escribe su razón social.</p>
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Nº Factura *</label>
@@ -200,7 +227,6 @@
                             </div>
                         </div>
 
-                        <!-- Detalles de la Factura (Líneas) -->
                         <div class="border-t border-slate-200 pt-4">
                             <h4 class="font-bold text-slate-800 mb-3">Detalles de la Factura</h4>
                             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
@@ -211,7 +237,7 @@
                                     <div class="col-span-2">Importe (€)</div>
                                 </div>
                                 <div class="grid grid-cols-12 gap-2 items-center">
-                                    <input type="text" id="linea-desc" placeholder="Ej: OBRA: C/FALGUERA 16 o Transporte áridos" class="col-span-6 bg-white border border-slate-300 rounded p-2" required oninput="calcularTotalFactura()">
+                                    <input type="text" id="linea-desc" placeholder="Ej: OBRA: C/FALGUERA 16" class="col-span-6 bg-white border border-slate-300 rounded p-2" required oninput="calcularTotalFactura()">
                                     <input type="number" step="0.01" id="linea-cant" value="1" class="col-span-2 bg-white border border-slate-300 rounded p-2 text-center" required oninput="calcularTotalFactura()">
                                     <input type="number" step="0.01" id="linea-precio" placeholder="0.00" class="col-span-2 bg-white border border-slate-300 rounded p-2 text-right" required oninput="calcularTotalFactura()">
                                     <input type="text" id="linea-total" value="0,00 €" class="col-span-2 bg-slate-100 border border-slate-300 rounded p-2 text-right font-bold" disabled>
@@ -219,7 +245,6 @@
                             </div>
                         </div>
 
-                        <!-- Resumen Totales -->
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900 text-white p-4 rounded-xl">
                             <div>
                                 <span class="text-[10px] text-slate-400 block uppercase">Base Imponible</span>
@@ -239,13 +264,12 @@
                             </div>
                         </div>
 
-                        <!-- Condiciones de Venta y Estado -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Estado de la Factura</label>
                                 <select id="fact-estado" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium">
-                                    <option value="PENDIENTE">PENDIENTE DE COBRO</option>
-                                    <option value="COBRADA">COBRADA</option>
+                                    <option value="Vencida">VENCIDA / PENDIENTE</option>
+                                    <option value="Cobrada">COBRADA</option>
                                 </select>
                             </div>
                             <div>
@@ -263,19 +287,19 @@
                 </div>
             </div>
 
-            <!-- Vista Partes de Horas -->
-            <div id="view-partes" class="hidden space-y-6">
+            <!-- Vista Albaranes -->
+            <div id="view-albaranes" class="hidden space-y-6">
                 <div>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">PRODUCCIÓN</span>
-                    <h3 class="text-2xl font-bold text-slate-900 mt-1">Partes de Horas</h3>
-                    <p class="text-xs text-slate-500 mt-1">Control de horas trabajadas por operario y máquina en obra.</p>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">REGISTRO</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-1">Albaranes</h3>
+                    <p class="text-xs text-slate-500 mt-1">Sube albaranes en foto o regístralos manualmente.</p>
                 </div>
                 <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm text-center">
-                    <i class="fa-solid fa-clock text-4xl text-amber-500 mb-3"></i>
-                    <h4 class="text-base font-bold text-slate-800 mb-1">Registrar Parte de Horas Diario</h4>
-                    <p class="text-xs text-slate-500 mb-4">Anota las horas dedicadas a cada obra y el vehículo empleado.</p>
-                    <button onclick="alert('Abriendo formulario de partes de horas...')" class="bg-[#0F1410] text-[#FACC15] px-5 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
-                        <i class="fa-solid fa-plus mr-1.5"></i> Nuevo Parte
+                    <i class="fa-solid fa-camera text-4xl text-amber-500 mb-3"></i>
+                    <h4 class="text-base font-bold text-slate-800 mb-1">Subir Albarán por Foto o Archivo</h4>
+                    <p class="text-xs text-slate-500 mb-4">Haz una foto con el móvil o arrastra el documento del albarán.</p>
+                    <button onclick="alert('Abriendo cámara o explorador de archivos...')" class="bg-[#0F1410] text-[#FACC15] px-5 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
+                        <i class="fa-solid fa-plus mr-1.5"></i> Nuevo Albarán
                     </button>
                 </div>
             </div>
@@ -451,7 +475,6 @@
     </div>
 
     <script>
-        // Listado de clientes importados del CRM anterior
         const clientesList = [
             "Cooperativa agricola i ramadera de Menorca",
             "Las Cabras 2015 S.L",
@@ -467,6 +490,14 @@
             "Alina Ivetth Kossio Estrada",
             "ALTIVO AGRICULTURA S.L.",
             "AMER E HIJOS, S.A."
+        ];
+
+        let facturasData = [
+            { numero: "187-26", fecha: "01/12/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 600.00, total: 726.00 },
+            { numero: "186-26", fecha: "30/11/2026", cliente: "Maria Isabel Lopez Calero", categoria: "TRANSPORTES", estado: "Vencida", base: 350.00, total: 423.50 },
+            { numero: "185-26", fecha: "30/11/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 4907.50, total: 5938.08 },
+            { numero: "184-26", fecha: "30/11/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2640.00, total: 3194.40 },
+            { numero: "183-26", fecha: "30/11/2026", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 585.00, total: 707.85 }
         ];
 
         function filtrarClientes(val) {
@@ -503,13 +534,69 @@
             document.getElementById('res-total').innerText = total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
         }
 
+        function renderFacturasTable() {
+            const tbody = document.getElementById('facturas-tbody');
+            if(!tbody) return;
+            const searchText = document.getElementById('filter-facturas').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            let totalFacturadoAcumulado = 0;
+
+            facturasData.forEach(f => {
+                totalFacturadoAcumulado += f.total;
+                const match = (f.numero + ' ' + f.cliente).toLowerCase().includes(searchText);
+                if (!match) return;
+
+                const badgeClass = f.estado === 'Cobrada' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-amber-50/50 transition';
+                row.innerHTML = `
+                    <td class="p-3.5 font-bold text-slate-900">${f.numero}</td>
+                    <td class="p-3.5">${f.fecha}</td>
+                    <td class="p-3.5 font-semibold text-slate-800">${f.cliente}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${f.categoria}</span></td>
+                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${f.estado}</span></td>
+                    <td class="p-3.5 text-right font-bold text-slate-900">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                    <td class="p-3.5 text-right font-extrabold text-slate-900">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+        }
+
         function saveFactura(e) {
             e.preventDefault();
             const cliente = document.getElementById('fact-cliente').value;
             const num = document.getElementById('fact-num').value;
             const serie = document.getElementById('fact-serie').value;
+            const fechaVal = document.getElementById('fact-fecha').value;
+            const estadoVal = document.getElementById('fact-estado').value;
+            
+            const cant = parseFloat(document.getElementById('linea-cant').value) || 0;
+            const precio = parseFloat(document.getElementById('linea-precio').value) || 0;
+            const base = cant * precio;
+            const total = base * 1.21;
+
+            const [yyyy, mm, dd] = fechaVal ? fechaVal.split('-') : ['2026', '12', '03'];
+            const fechaFormateada = `${dd}/${mm}/${yyyy}`;
+
+            const nuevaFactura = {
+                numero: num + serie,
+                fecha: fechaFormateada,
+                cliente: cliente,
+                categoria: "TRANSPORTES",
+                estado: estadoVal,
+                base: base,
+                total: total
+            };
+
+            facturasData.unshift(nuevaFactura);
             alert(`¡Factura ${num}${serie} para ${cliente} guardada correctamente!`);
             document.getElementById('fact-num').value = parseInt(num) + 1;
+            renderFacturasTable();
+            switchView('facturas');
         }
 
         let vehiculosData = [
@@ -658,7 +745,7 @@
                         <i class="fa-solid fa-chart-pie w-4"></i><span>Resumen</span>
                     </button>
                     <button onclick="switchView('facturas')" id="nav-facturas" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturación Legal</span>
+                        <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturas Emitidas</span>
                     </button>
                     <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-lines w-4"></i><span>Albaranes</span>
@@ -686,7 +773,7 @@
                         <i class="fa-solid fa-chart-pie w-4"></i><span>Resumen</span>
                     </button>
                     <button onclick="switchView('facturas')" id="nav-facturas" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturación Legal</span>
+                        <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturas Emitidas</span>
                     </button>
                     <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
@@ -704,10 +791,11 @@
                 switchView('resumen');
             }
             renderVehiculosTable();
+            renderFacturasTable();
         }
 
         function switchView(viewName) {
-            ['resumen', 'albaranes', 'facturas', 'partes', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
+            ['resumen', 'albaranes', 'facturas', 'crear-factura', 'partes', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
@@ -717,7 +805,7 @@
                 }
             });
             const targetEl = document.getElementById('view-' + viewName);
-            const targetNav = document.getElementById('nav-' + viewName);
+            const targetNav = document.getElementById('nav-' + (viewName === 'crear-factura' ? 'facturas' : viewName));
             if (targetEl) targetEl.classList.remove('hidden');
             if (targetNav) {
                 targetNav.classList.remove('hover:bg-slate-900', 'hover:text-white', 'text-slate-300');
@@ -733,19 +821,13 @@
             tbody.innerHTML = '';
 
             let totalAsegurado = 0;
-            let totalGeneralPagado = 0;
             let totalGeneralRestante = 0;
 
             vehiculosData.forEach((item, index) => {
                 totalAsegurado += item.total;
-                
                 let pagadoItem = 0;
-                item.pagos.forEach(p => {
-                    if (p.est === 'PAGADO') pagadoItem += p.imp;
-                });
+                item.pagos.forEach(p => { if (p.est === 'PAGADO') pagadoItem += p.imp; });
                 let restanteItem = item.total - pagadoItem;
-                
-                totalGeneralPagado += pagadoItem;
                 totalGeneralRestante += restanteItem;
 
                 const textMatch = (item.matricula + ' ' + item.modelo + ' ' + item.poliza).toLowerCase().includes(searchText);
@@ -755,7 +837,6 @@
 
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-amber-50/50 transition';
-
                 row.innerHTML = `
                     <td class="p-3.5 font-bold text-slate-900">${item.matricula}</td>
                     <td class="p-3.5">${item.modelo}</td>
@@ -777,7 +858,6 @@
 
             document.getElementById('kpi-total-importe').innerText = totalAsegurado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
             document.getElementById('kpi-total-pendiente').innerText = totalGeneralRestante.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
-            document.getElementById('kpi-total-polizas').innerText = vehiculosData.length;
 
             if (currentUserType === 'jefe') {
                 document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
@@ -830,7 +910,6 @@
         function saveVehiculo(e) {
             e.preventDefault();
             const index = parseInt(document.getElementById('edit-index').value);
-            
             let pagosArr = [];
             for(let i=1; i<=4; i++) {
                 pagosArr.push({
@@ -848,12 +927,7 @@
                 pagos: pagosArr
             };
 
-            if (index === -1) {
-                vehiculosData.push(newItem);
-            } else {
-                vehiculosData[index] = newItem;
-            }
-
+            if (index === -1) { vehiculosData.push(newItem); } else { vehiculosData[index] = newItem; }
             closeModal();
             renderVehiculosTable();
         }
