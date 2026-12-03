@@ -13,7 +13,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased h-screen flex overflow-hidden">
 
-    <!-- Pantalla de Login (Bloquea fondo correctamente) -->
+    <!-- Pantalla de Login -->
     <div id="login-screen" class="fixed inset-0 bg-[#0F1410] z-50 flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 p-8 rounded-2xl w-full max-w-md shadow-2xl relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#FACC15]"></div>
@@ -25,7 +25,7 @@
             <form onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Selecciona tu Usuario</label>
-                    <select id="login-user" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20">
+                    <select id="login-user" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500">
                         <optgroup label="Administración & Dirección">
                             <option value="noelia">Noelia (Administración - Total)</option>
                             <option value="jefe">Gerencia / Jefe (Solo Consulta)</option>
@@ -48,7 +48,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña de Acceso</label>
-                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20" required>
+                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500" required>
                 </div>
                 <button type="submit" class="w-full bg-[#0F1410] text-[#FACC15] font-bold py-3 rounded-lg hover:bg-slate-900 transition text-sm shadow-md tracking-wide">
                     Acceder al Sistema
@@ -57,7 +57,7 @@
         </div>
     </div>
 
-    <!-- Sidebar Luminoso -->
+    <!-- Sidebar -->
     <aside class="w-64 bg-[#0F1410] text-slate-200 flex flex-col justify-between select-none border-r border-slate-800 shrink-0">
         <div class="overflow-y-auto">
             <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
@@ -106,23 +106,23 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Seguros Activos</p>
-                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2">15 Pólizas</h3>
+                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-polizas">15</h3>
                         <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-shield-check mr-1"></i> AXA Seguros y RC</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Asegurado Anual</p>
-                        <h3 class="text-3xl font-extrabold text-amber-600 mt-2">18.428,29 €</h3>
+                        <h3 class="text-3xl font-extrabold text-amber-600 mt-2" id="kpi-total-importe">18.428,29 €</h3>
                         <p class="text-xs font-semibold text-slate-500 mt-1">Flota y Responsabilidad Civil</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pendiente de Pago</p>
-                        <h3 class="text-3xl font-extrabold text-rose-600 mt-2">8.847,56 €</h3>
+                        <h3 class="text-3xl font-extrabold text-rose-600 mt-2" id="kpi-total-pendiente">8.847,56 €</h3>
                         <p class="text-xs font-semibold text-slate-500 mt-1">Fraccionamientos vigentes</p>
                     </div>
                 </div>
                 <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
                     <h3 class="text-base font-bold text-slate-900 mb-2">Bienvenido al Sistema de Control de Llabrés Pocoví</h3>
-                    <p class="text-sm font-medium text-slate-600 leading-relaxed">Utiliza el menú lateral para consultar albaranes, partes de horas o acceder al control financiero de pólizas con buscador avanzado y descarga directa de PDFs.</p>
+                    <p class="text-sm font-medium text-slate-600 leading-relaxed">Utiliza el menú lateral para consultar albaranes, partes de horas o acceder al control financiero interactivo de pólizas de seguros.</p>
                 </div>
             </div>
 
@@ -136,10 +136,6 @@
                         </button>
                     </div>
                     <p class="text-sm font-medium text-slate-600 mb-4">Adjunta una fotografía o registra manualmente los albaranes de transporte o excavación.</p>
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50">
-                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-amber-500 mb-2"></i>
-                        <p class="text-xs font-bold text-slate-700">Arrastra la foto del albarán o pulsa para adjuntar</p>
-                    </div>
                 </div>
             </div>
 
@@ -156,30 +152,30 @@
                 </div>
             </div>
 
-            <!-- Vista Control Financiero y Seguros con Buscador Interactivo -->
+            <!-- Vista Control Financiero y Seguros Interactivo -->
             <div id="view-financiero" class="hidden space-y-6">
                 <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm space-y-4">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
                             <h3 class="text-base font-bold text-slate-900">Control Financiero - Pólizas de Seguros AXA</h3>
-                            <p class="text-xs font-semibold text-slate-500 mt-0.5">Búsqueda avanzada por matrícula, modelo, estado o póliza</p>
+                            <p class="text-xs font-semibold text-slate-500 mt-0.5">Gestión completa, búsqueda y adición de nuevos seguros o pagos</p>
                         </div>
-                        <button onclick="alert('Abriendo formulario para añadir nueva póliza o gasto...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-800 transition shadow admin-only">
-                            <i class="fa-solid fa-plus mr-1.5"></i> Añadir Póliza / Gasto
+                        <button onclick="openModal()" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-800 transition shadow admin-only">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Añadir Nueva Póliza
                         </button>
                     </div>
 
-                    <!-- Barra de Buscador y Filtros -->
+                    <!-- Buscador y Filtros -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
                         <div class="relative">
                             <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                            <input type="text" id="filter-search" placeholder="Buscar por matrícula, modelo o póliza..." onkeyup="filterTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-amber-500">
+                            <input type="text" id="filter-search" placeholder="Buscar por matrícula, modelo o póliza..." onkeyup="renderSegurosTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-amber-500">
                         </div>
                         <div>
-                            <select id="filter-status" onchange="filterTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-amber-500">
-                                <option value="">Filtrar por estado de pago (Todos)</option>
-                                <option value="pagado">Pagado</option>
-                                <option value="pendiente">Pendiente</option>
+                            <select id="filter-status" onchange="renderSegurosTable()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-amber-500">
+                                <option value="">Filtrar por estado (Todos)</option>
+                                <option value="PAGADO">Totalmente Pagado</option>
+                                <option value="PENDIENTE">Con Pendientes</option>
                             </select>
                         </div>
                         <div>
@@ -189,100 +185,23 @@
                         </div>
                     </div>
 
+                    <!-- Tabla Interactiva -->
                     <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm mt-4">
-                        <table id="seguros-table" class="w-full text-left text-xs">
+                        <table class="w-full text-left text-xs">
                             <thead class="bg-slate-900 text-white uppercase tracking-wider">
                                 <tr>
-                                    <th class="p-3.5 font-bold">Matrícula / Tipo</th>
-                                    <th class="p-3.5 font-bold">Modelo</th>
-                                    <th class="p-3.5 font-bold">Nº Póliza (PDF)</th>
-                                    <th class="p-3.5 font-bold">Cobertura</th>
-                                    <th class="p-3.5 font-bold text-right">Total (€)</th>
-                                    <th class="p-3.5 font-bold text-center">Pagado</th>
-                                    <th class="p-3.5 font-bold text-right">Restante</th>
+                                    <th class="p-3 font-bold">Matrícula / Tipo</th>
+                                    <th class="p-3 font-bold">Modelo</th>
+                                    <th class="p-3 font-bold">Nº Póliza</th>
+                                    <th class="p-3 font-bold">Cobertura</th>
+                                    <th class="p-3 font-bold text-right">Total (€)</th>
+                                    <th class="p-3 font-bold text-right">Pagado (€)</th>
+                                    <th class="p-3 font-bold text-right">Restante (€)</th>
+                                    <th class="p-3 font-bold text-center admin-only">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">9836KVY</td>
-                                    <td class="p-3.5">Peugeot Partner</td>
-                                    <td class="p-3.5"><a href="Nº89112644.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89112644</a></td>
-                                    <td class="p-3.5">Terceros Básico + Asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">1.393,47 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">348,48 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">1.044,99 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">R2677BDK</td>
-                                    <td class="p-3.5">Remolque 25-34 TN</td>
-                                    <td class="p-3.5"><a href="Nº89135602.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89135602</a></td>
-                                    <td class="p-3.5">Terceros sin asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">755,75 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">377,89 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">377,86 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pagado">
-                                    <td class="p-3.5 font-bold text-slate-900">4225LJN</td>
-                                    <td class="p-3.5">Renault Kangoo</td>
-                                    <td class="p-3.5"><a href="Nº89438376.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89438376</a></td>
-                                    <td class="p-3.5">Terceros con IRL + Asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">614,11 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">614,10 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-emerald-700">0,01 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">8205LVX</td>
-                                    <td class="p-3.5">Scania Serie G</td>
-                                    <td class="p-3.5"><a href="Nº89449068.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89449068</a></td>
-                                    <td class="p-3.5">Terceros asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">1.924,45 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.443,33 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">481,12 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">9789JMP</td>
-                                    <td class="p-3.5">Volvo FH</td>
-                                    <td class="p-3.5"><a href="Nº89469054.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89469054</a></td>
-                                    <td class="p-3.5">Terceros sin asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">2.422,23 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.816,69 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">605,54 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pagado">
-                                    <td class="p-3.5 font-bold text-slate-900">5428DLR</td>
-                                    <td class="p-3.5">Iveco Daily</td>
-                                    <td class="p-3.5"><a href="Nº48877282.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº48877282</a></td>
-                                    <td class="p-3.5">Terceros lunas + Asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">1.160,11 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.160,11 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-emerald-700">0,00 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">E2847BBG</td>
-                                    <td class="p-3.5">JCB 3CX 4.0 Turbo</td>
-                                    <td class="p-3.5"><a href="Nº89760928.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89760928</a></td>
-                                    <td class="p-3.5">Terceros sin asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">305,79 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-bold">0,00 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">305,79 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-slate-900">3955MVC</td>
-                                    <td class="p-3.5">Scania Serie P</td>
-                                    <td class="p-3.5"><a href="Nº89059269.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition"><i class="fa-solid fa-file-pdf text-red-600"></i> Nº89059269</a></td>
-                                    <td class="p-3.5">Terceros sin asistencia</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">2.378,26 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.189,16 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-amber-700">1.189,10 €</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50 transition bg-slate-50" data-status="pendiente">
-                                    <td class="p-3.5 font-bold text-amber-700" colspan="2">RESPONSABILIDAD CIVIL</td>
-                                    <td class="p-3.5 font-bold text-slate-800">86279587</td>
-                                    <td class="p-3.5">RC Construcción</td>
-                                    <td class="p-3.5 text-right font-bold text-slate-900">3.404,82 €</td>
-                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-bold">0,00 €</span></td>
-                                    <td class="p-3.5 text-right font-bold text-rose-600">3.404,82 €</td>
-                                </tr>
+                            <tbody id="seguros-tbody" class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
+                                <!-- Se carga por JavaScript -->
                             </tbody>
                         </table>
                     </div>
@@ -299,7 +218,66 @@
         </div>
     </main>
 
+    <!-- Modal para Añadir / Editar Póliza -->
+    <div id="poliza-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 p-6 rounded-2xl w-full max-w-lg shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-base font-bold text-slate-900" id="modal-title">Añadir Nueva Póliza de Seguro</h3>
+            <form onsubmit="savePoliza(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="edit-index" value="-1">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Matrícula / Tipo de Vehículo</label>
+                    <input type="text" id="form-matricula" placeholder="Ej: 9836KVY" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Modelo</label>
+                    <input type="text" id="form-modelo" placeholder="Ej: Peugeot Partner" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Nº Póliza</label>
+                        <input type="text" id="form-poliza" placeholder="Ej: Nº89112644" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Importe Total (€)</label>
+                        <input type="number" step="0.01" id="form-total" placeholder="1393.47" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Cobertura</label>
+                    <input type="text" id="form-cobertura" placeholder="Ej: Terceros Básico + Asistencia" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Total Pagado (€)</label>
+                        <input type="number" step="0.01" id="form-pagado" placeholder="348.48" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Importe Restante (€)</label>
+                        <input type="number" step="0.01" id="form-restante" placeholder="1044.99" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-2 pt-3">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#0F1410] text-[#FACC15] font-bold rounded-lg hover:bg-slate-900 transition">Guardar Póliza</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
+        // Base de datos inicial de seguros basada en vuestra hoja
+        let segurosData = [
+            { matricula: '9836KVY', modelo: 'Peugeot Partner', poliza: 'Nº89112644', cobertura: 'Terceros Básico + Asistencia', total: 1393.47, pagado: 348.48, restante: 1044.99 },
+            { matricula: 'R2677BDK', modelo: 'Remolque 25-34 TN', poliza: 'Nº89135602', cobertura: 'Terceros sin asistencia', total: 755.75, pagado: 377.89, restante: 377.86 },
+            { matricula: '4225LJN', modelo: 'Renault Kangoo', poliza: 'Nº89438376', cobertura: 'Terceros con IRL + Asistencia', total: 614.11, pagado: 614.10, restante: 0.01 },
+            { matricula: '8205LVX', modelo: 'Scania Serie G', poliza: 'Nº89449068', cobertura: 'Terceros asistencia', total: 1924.45, pagado: 1443.33, restante: 481.12 },
+            { matricula: '9789JMP', modelo: 'Volvo FH', poliza: 'Nº89469054', cobertura: 'Terceros sin asistencia', total: 2422.23, pagado: 1816.69, restante: 605.54 },
+            { matricula: '5428DLR', modelo: 'Iveco Daily', poliza: 'Nº48877282', cobertura: 'Terceros lunas + Asistencia', total: 1160.11, pagado: 1160.11, restante: 0.00 },
+            { matricula: 'E2847BBG', modelo: 'JCB 3CX 4.0 Turbo', poliza: 'Nº89760928', cobertura: 'Terceros sin asistencia', total: 305.79, pagado: 0.00, restante: 305.79 },
+            { matricula: '3955MVC', modelo: 'Scania Serie P', poliza: 'Nº89059269', cobertura: 'Terceros sin asistencia', total: 2378.26, pagado: 1189.16, restante: 1189.10 },
+            { matricula: 'RESPONSABILIDAD CIVIL', modelo: 'RC Construcción', poliza: '86279587', cobertura: 'RC Construcción', total: 3404.82, pagado: 0.00, restante: 3404.82 }
+        ];
+
         const usersData = {
             noelia: { name: 'Noelia', role: 'Administración (Total)', type: 'admin', pass: 'Llabres2026*' },
             jefe: { name: 'Gerencia / Jefe', role: 'Consulta (Solo Lectura)', type: 'jefe', pass: 'PocoviGerencia#' },
@@ -317,6 +295,8 @@
             carlos_olivares: { name: 'Carlos Olivares', role: 'Operario / Conductor', type: 'operario', pass: 'Carlos50&' }
         };
 
+        let currentUserType = 'admin';
+
         function handleLogin(e) {
             e.preventDefault();
             const userKey = document.getElementById('login-user').value;
@@ -325,25 +305,22 @@
 
             if (userData && pass === userData.pass) {
                 document.getElementById('login-screen').style.display = 'none';
-                initSession(userKey, userData);
+                currentUserType = userData.type;
+                initSession(userData);
             } else {
                 alert('Contraseña incorrecta. Comprueba la clave asignada.');
             }
         }
 
-        function initSession(userKey, userData) {
+        function initSession(userData) {
             const nav = document.getElementById('app-nav');
-            const nameEl = document.getElementById('current-user-name');
-            const roleEl = document.getElementById('current-user-role');
-            const indicator = document.getElementById('role-indicator');
-            
-            nameEl.innerText = userData.name;
-            roleEl.innerText = userData.role;
+            document.getElementById('current-user-name').innerText = userData.name;
+            document.getElementById('current-user-role').innerText = userData.role;
             nav.innerHTML = '';
 
             if (userData.type === 'operario') {
-                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-amber-50 text-amber-800 border-amber-300';
-                indicator.innerHTML = '<i class="fa-solid fa-user text-[8px] mr-1.5"></i> Panel Operario';
+                document.getElementById('role-indicator').className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-amber-50 text-amber-800 border-amber-300';
+                document.getElementById('role-indicator').innerHTML = '<i class="fa-solid fa-user text-[8px] mr-1.5"></i> Panel Operario';
                 
                 nav.innerHTML = `
                     <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
@@ -355,8 +332,8 @@
                 `;
                 switchView('albaranes');
             } else if (userData.type === 'admin') {
-                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300';
-                indicator.innerHTML = '<i class="fa-solid fa-shield-halved text-[8px] mr-1.5"></i> Administradora';
+                document.getElementById('role-indicator').className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300';
+                document.getElementById('role-indicator').innerHTML = '<i class="fa-solid fa-shield-halved text-[8px] mr-1.5"></i> Administradora';
                 
                 nav.innerHTML = `
                     <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
@@ -377,8 +354,8 @@
                 `;
                 switchView('resumen');
             } else if (userData.type === 'jefe') {
-                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-blue-50 text-blue-800 border-blue-300';
-                indicator.innerHTML = '<i class="fa-solid fa-eye text-[8px] mr-1.5"></i> Modo Consulta';
+                document.getElementById('role-indicator').className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-blue-50 text-blue-800 border-blue-300';
+                document.getElementById('role-indicator').innerHTML = '<i class="fa-solid fa-eye text-[8px] mr-1.5"></i> Modo Consulta';
                 
                 nav.innerHTML = `
                     <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
@@ -396,6 +373,7 @@
                 }, 100);
                 switchView('resumen');
             }
+            renderSegurosTable();
         }
 
         function switchView(viewName) {
@@ -417,30 +395,116 @@
             }
         }
 
-        function filterTable() {
+        function renderSegurosTable() {
+            const tbody = document.getElementById('seguros-tbody');
             const searchText = document.getElementById('filter-search').value.toLowerCase();
             const statusFilter = document.getElementById('filter-status').value;
-            const rows = document.querySelectorAll('#seguros-table tbody tr');
+            tbody.innerHTML = '';
 
-            rows.forEach(row => {
-                const text = row.innerText.toLowerCase();
-                const status = row.getAttribute('data-status');
-                
-                const matchesSearch = text.includes(searchText);
-                const matchesStatus = !statusFilter || status === statusFilter;
+            let totalAsegurado = 0;
+            let totalPendiente = 0;
 
-                if (matchesSearch && matchesStatus) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+            segurosData.forEach((item, index) => {
+                totalAsegurado += item.total;
+                totalPendiente += item.restante;
+
+                const textMatch = (item.matricula + ' ' + item.modelo + ' ' + item.poliza).toLowerCase().includes(searchText);
+                const statusMatch = !statusFilter || (statusFilter === 'PAGADO' ? item.restante === 0 : item.restante > 0);
+
+                if (!textMatch || !statusMatch) return;
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-amber-50/50 transition';
+                row.innerHTML = `
+                    <td class="p-3 font-bold text-slate-900">${item.matricula}</td>
+                    <td class="p-3">${item.modelo}</td>
+                    <td class="p-3 font-bold text-amber-700">${item.poliza}</td>
+                    <td class="p-3">${item.cobertura}</td>
+                    <td class="p-3 text-right font-bold text-slate-900">${item.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                    <td class="p-3 text-right"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">${item.pagado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></td>
+                    <td class="p-3 text-right font-bold ${item.restante > 0 ? 'text-rose-600' : 'text-emerald-600'}">${item.restante.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                    <td class="p-3 text-center admin-only">
+                        <button onclick="editPoliza(${index})" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px] mr-1" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deletePoliza(${index})" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded font-bold text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
             });
+
+            document.getElementById('kpi-total-importe').innerText = totalAsegurado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+            document.getElementById('kpi-total-pendiente').innerText = totalPendiente.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+            document.getElementById('kpi-total-polizas').innerText = segurosData.length;
+
+            if (currentUserType === 'jefe') {
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+            }
+        }
+
+        function openModal() {
+            document.getElementById('edit-index').value = '-1';
+            document.getElementById('modal-title').innerText = 'Añadir Nueva Póliza de Seguro';
+            document.getElementById('form-matricula').value = '';
+            document.getElementById('form-modelo').value = '';
+            document.getElementById('form-poliza').value = '';
+            document.getElementById('form-total').value = '';
+            document.getElementById('form-cobertura').value = '';
+            document.getElementById('form-pagado').value = '';
+            document.getElementById('form-restante').value = '';
+            document.getElementById('poliza-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('poliza-modal').classList.add('hidden');
+        }
+
+        function editPoliza(index) {
+            const item = segurosData[index];
+            document.getElementById('edit-index').value = index;
+            document.getElementById('modal-title').innerText = 'Modificar Póliza de Seguro';
+            document.getElementById('form-matricula').value = item.matricula;
+            document.getElementById('form-modelo').value = item.modelo;
+            document.getElementById('form-poliza').value = item.poliza;
+            document.getElementById('form-total').value = item.total;
+            document.getElementById('form-cobertura').value = item.cobertura;
+            document.getElementById('form-pagado').value = item.pagado;
+            document.getElementById('form-restante').value = item.restante;
+            document.getElementById('poliza-modal').classList.remove('hidden');
+        }
+
+        function savePoliza(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('edit-index').value);
+            const newItem = {
+                matricula: document.getElementById('form-matricula').value,
+                modelo: document.getElementById('form-modelo').value,
+                poliza: document.getElementById('form-poliza').value,
+                cobertura: document.getElementById('form-cobertura').value,
+                total: parseFloat(document.getElementById('form-total').value),
+                pagado: parseFloat(document.getElementById('form-pagado').value),
+                restante: parseFloat(document.getElementById('form-restante').value)
+            };
+
+            if (index === -1) {
+                segurosData.push(newItem);
+            } else {
+                segurosData[index] = newItem;
+            }
+
+            closeModal();
+            renderSegurosTable();
+        }
+
+        function deletePoliza(index) {
+            if (confirm('¿Estás segura de que deseas eliminar esta póliza?')) {
+                segurosData.splice(index, 1);
+                renderSegurosTable();
+            }
         }
 
         function resetFilters() {
             document.getElementById('filter-search').value = '';
             document.getElementById('filter-status').value = '';
-            filterTable();
+            renderSegurosTable();
         }
 
         function logout() {
