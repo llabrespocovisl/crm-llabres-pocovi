@@ -127,7 +127,7 @@
                 </div>
             </div>
 
-            <!-- Vista Facturación (Listado exacto estilo Cegid Billage) -->
+            <!-- Vista Facturación -->
             <div id="view-facturas" class="hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
@@ -140,7 +140,6 @@
                     </button>
                 </div>
 
-                <!-- Buscador de Facturas -->
                 <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex gap-3">
                     <div class="relative flex-1">
                         <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
@@ -148,7 +147,6 @@
                     </div>
                 </div>
 
-                <!-- Tabla de Facturas -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -416,6 +414,26 @@
         </div>
     </main>
 
+    <!-- Modal Visualizador / Generador de Factura PDF -->
+    <div id="pdf-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-sm uppercase tracking-wider"><i class="fa-solid fa-file-pdf text-[#FACC15] mr-2"></i> Factura Oficial en PDF</h3>
+                <button onclick="closePdfModal()" class="text-slate-400 hover:text-white text-lg font-bold"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="pdf-preview-content" class="p-8 overflow-y-auto bg-slate-100 flex-1 space-y-6 text-xs">
+                <!-- Contenido generado dinámicamente de la factura -->
+            </div>
+            <div class="bg-white border-t border-slate-200 px-6 py-4 flex justify-between items-center">
+                <button onclick="closePdfModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition text-xs">Cerrar</button>
+                <div class="space-x-2">
+                    <button onclick="window.print()" class="px-4 py-2 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition text-xs"><i class="fa-solid fa-print mr-1"></i> Imprimir / Guardar PDF</button>
+                    <button onclick="alert('Enlace de factura copiado al portapapeles para compartir.')" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-lg hover:bg-amber-400 transition text-xs"><i class="fa-solid fa-share-nodes mr-1"></i> Compartir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Vehículo -->
     <div id="vehiculo-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white border border-slate-200 p-6 rounded-2xl w-full max-w-xl shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
@@ -493,7 +511,6 @@
             "AMER E HIJOS, S.A."
         ];
 
-        // Listado completo con las 189 facturas reales importadas del CRM anterior
         let facturasData = [
             { numero: "187-26", fecha: "01/12/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 600.0, total: 726.0 },
             { numero: "186-26", fecha: "30/11/26", cliente: "Maria Isabel Lopez Calero", categoria: "TRANSPORTES", estado: "Vencida", base: 350.0, total: 423.5 },
@@ -504,17 +521,7 @@
             { numero: "181-26", fecha: "30/11/26", cliente: "Excavaciones y Desmontes Vitrac S.L.", categoria: "TRANSPORTES", estado: "Vencida", base: 2500.0, total: 2500.0 },
             { numero: "180-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 3990.0, total: 4827.9 },
             { numero: "179-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 1140.0, total: 1379.4 },
-            { numero: "178-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 780.0, total: 943.8 },
-            { numero: "177-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 5437.5, total: 6579.38 },
-            { numero: "176-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 3737.5, total: 4522.38 },
-            { numero: "175-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 1235.0, total: 1494.35 },
-            { numero: "174-26", fecha: "30/11/26", cliente: "Kollatec sl", categoria: "TRANSPORTES", estado: "Vencida", base: 5833.0, total: 7057.93 },
-            { numero: "173-26", fecha: "30/11/26", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 1485.0, total: 1796.85 },
-            { numero: "172-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 1980.0, total: 2395.8 },
-            { numero: "171-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 780.0, total: 943.8 },
-            { numero: "170-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2640.0, total: 3194.4 },
-            { numero: "169-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2970.0, total: 3593.7 },
-            { numero: "168-26", fecha: "29/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 3000.0, total: 3630.0 }
+            { numero: "178-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 780.0, total: 943.8 }
         ];
 
         function filtrarClientes(val) {
@@ -568,23 +575,79 @@
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-amber-50/50 transition';
                 row.innerHTML = `
-                    <td class="p-3.5 font-bold text-slate-900">${f.numero}</td>
+                    <td class="p-3.5 font-bold text-slate-900 cursor-pointer hover:text-amber-600" onclick="verFacturaPDF(${idx})">${f.numero}</td>
                     <td class="p-3.5">${f.fecha}</td>
-                    <td class="p-3.5 font-semibold text-slate-800">${f.cliente}</td>
+                    <td class="p-3.5 font-semibold text-slate-800 cursor-pointer hover:text-amber-600" onclick="verFacturaPDF(${idx})">${f.cliente}</td>
                     <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${f.categoria}</span></td>
                     <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${f.estado}</span></td>
                     <td class="p-3.5 text-right font-bold text-slate-900">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-right font-extrabold text-slate-900">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-center space-x-1">
-                        <button onclick="alert('Generando PDF y abriendo opciones de descarga/impresión para factura ${f.numero}')" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px]" title="PDF / Descargar / Imprimir"><i class="fa-solid fa-file-pdf text-rose-600"></i></button>
-                        <button onclick="alert('Compartiendo factura ${f.numero} por email o enlace')" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded font-bold text-[10px]" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                        <button onclick="verFacturaPDF(${idx})" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px]" title="Ver PDF / Imprimir / Descargar"><i class="fa-solid fa-file-pdf text-rose-600"></i></button>
+                        <button onclick="alert('Enlace de factura copiado al portapapeles.')" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded font-bold text-[10px]" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
                         <button onclick="deleteFactura(${idx})" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded font-bold text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
                 tbody.appendChild(row);
             });
 
-            document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'}) + ' (189 Total)';
+            document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+        }
+
+        function verFacturaPDF(idx) {
+            const f = facturasData[idx];
+            const content = document.getElementById('pdf-preview-content');
+            content.innerHTML = `
+                <div class="bg-white p-8 rounded-xl shadow border border-slate-200 space-y-6">
+                    <div class="flex justify-between items-start border-b border-slate-200 pb-6">
+                        <div>
+                            <h1 class="font-extrabold text-base text-slate-900">TRANSPORTES Y EXCAVACIONES</h1>
+                            <p class="text-xs font-bold text-amber-600">LLABRÉS POCOVÍ S.L.</p>
+                            <p class="text-[10px] text-slate-500 mt-1">CIF: B16551996<br>Calle Bartomeu Oliver de Can Tunis (Son Ferriol), 32<br>07198 Palma (Baleares) España</p>
+                        </div>
+                        <div class="text-right">
+                            <h2 class="text-lg font-black text-slate-900">FACTURA</h2>
+                            <p class="text-xs font-bold text-amber-700 mt-1">Nº: ${f.numero}</p>
+                            <p class="text-[10px] text-slate-500">Fecha: ${f.fecha}</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">CLIENTE</span>
+                        <p class="font-bold text-slate-900 text-sm">${f.cliente}</p>
+                        <p class="text-[10px] text-slate-500">Mallorca (Baleares) - España</p>
+                    </div>
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-white uppercase text-[10px]">
+                            <tr>
+                                <th class="p-2.5">Descripción</th>
+                                <th class="p-2.5 text-center">Cant.</th>
+                                <th class="p-2.5 text-right">Precio</th>
+                                <th class="p-2.5 text-right">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-2.5 font-medium">Servicio de Transportes y Excavación (${f.categoria})</td>
+                                <td class="p-2.5 text-center">1</td>
+                                <td class="p-2.5 text-right">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                                <td class="p-2.5 text-right font-bold">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="flex justify-end pt-4 border-t border-slate-200">
+                        <div class="w-64 space-y-1.5 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Base Imponible:</span><span class="font-bold">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">IVA (21%):</span><span class="font-bold"> ${(f.base * 0.21).toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
+                            <div class="flex justify-between border-t border-slate-300 pt-2 text-sm font-black text-slate-900"><span>Total (Euro):</span><span class="text-amber-600">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('pdf-modal').classList.remove('hidden');
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdf-modal').classList.add('hidden');
         }
 
         function deleteFactura(idx) {
@@ -621,10 +684,10 @@
             };
 
             facturasData.unshift(nuevaFactura);
-            alert(`¡Factura ${num}${serie} para ${cliente} guardada correctamente y emitida en PDF!`);
             document.getElementById('fact-num').value = parseInt(num) + 1;
             renderFacturasTable();
             switchView('facturas');
+            verFacturaPDF(0); // Abre el PDF generado al instante
         }
 
         let vehiculosData = [
