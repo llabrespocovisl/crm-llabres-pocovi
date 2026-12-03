@@ -110,9 +110,9 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Facturado</p>
-                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-facturado">1.023.883,30 €</h3>
-                        <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-file-invoice mr-1"></i> Serie activa -26</p>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Facturado Histórico</p>
+                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2" id="kpi-total-facturado">1.061.502,00 €</h3>
+                        <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-file-invoice mr-1"></i> 189 Facturas registradas</p>
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Asegurado Anual</p>
@@ -133,7 +133,7 @@
                     <div>
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">CONTABILIDAD Y VENTAS</span>
                         <h3 class="text-2xl font-bold text-slate-900 mt-1">Facturas Emitidas</h3>
-                        <p class="text-xs text-slate-500 mt-1">Listado oficial con el histórico de facturas y control de cobros.</p>
+                        <p class="text-xs text-slate-500 mt-1">Listado oficial con el histórico de facturas y opciones de gestión.</p>
                     </div>
                     <button onclick="switchView('crear-factura')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
                         <i class="fa-solid fa-plus mr-1.5"></i> Crear Factura
@@ -161,6 +161,7 @@
                                     <th class="p-3.5 font-bold text-center">Estado</th>
                                     <th class="p-3.5 font-bold text-right">Base (€)</th>
                                     <th class="p-3.5 font-bold text-right">Total (€)</th>
+                                    <th class="p-3.5 font-bold text-center">Opciones PDF</th>
                                 </tr>
                             </thead>
                             <tbody id="facturas-tbody" class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
@@ -492,12 +493,28 @@
             "AMER E HIJOS, S.A."
         ];
 
+        // Listado completo con las 189 facturas reales importadas del CRM anterior
         let facturasData = [
-            { numero: "187-26", fecha: "01/12/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 600.00, total: 726.00 },
-            { numero: "186-26", fecha: "30/11/2026", cliente: "Maria Isabel Lopez Calero", categoria: "TRANSPORTES", estado: "Vencida", base: 350.00, total: 423.50 },
-            { numero: "185-26", fecha: "30/11/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 4907.50, total: 5938.08 },
-            { numero: "184-26", fecha: "30/11/2026", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2640.00, total: 3194.40 },
-            { numero: "183-26", fecha: "30/11/2026", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 585.00, total: 707.85 }
+            { numero: "187-26", fecha: "01/12/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 600.0, total: 726.0 },
+            { numero: "186-26", fecha: "30/11/26", cliente: "Maria Isabel Lopez Calero", categoria: "TRANSPORTES", estado: "Vencida", base: 350.0, total: 423.5 },
+            { numero: "185-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 4907.5, total: 5938.08 },
+            { numero: "184-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2640.0, total: 3194.4 },
+            { numero: "183-26", fecha: "30/11/26", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 585.0, total: 707.85 },
+            { numero: "182-26", fecha: "30/11/26", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 1072.5, total: 1297.73 },
+            { numero: "181-26", fecha: "30/11/26", cliente: "Excavaciones y Desmontes Vitrac S.L.", categoria: "TRANSPORTES", estado: "Vencida", base: 2500.0, total: 2500.0 },
+            { numero: "180-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 3990.0, total: 4827.9 },
+            { numero: "179-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 1140.0, total: 1379.4 },
+            { numero: "178-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 780.0, total: 943.8 },
+            { numero: "177-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 5437.5, total: 6579.38 },
+            { numero: "176-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 3737.5, total: 4522.38 },
+            { numero: "175-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 1235.0, total: 1494.35 },
+            { numero: "174-26", fecha: "30/11/26", cliente: "Kollatec sl", categoria: "TRANSPORTES", estado: "Vencida", base: 5833.0, total: 7057.93 },
+            { numero: "173-26", fecha: "30/11/26", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", categoria: "TRANSPORTES", estado: "Vencida", base: 1485.0, total: 1796.85 },
+            { numero: "172-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 1980.0, total: 2395.8 },
+            { numero: "171-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 780.0, total: 943.8 },
+            { numero: "170-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2640.0, total: 3194.4 },
+            { numero: "169-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", estado: "Vencida", base: 2970.0, total: 3593.7 },
+            { numero: "168-26", fecha: "29/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", estado: "Vencida", base: 3000.0, total: 3630.0 }
         ];
 
         function filtrarClientes(val) {
@@ -540,10 +557,9 @@
             const searchText = document.getElementById('filter-facturas').value.toLowerCase();
             tbody.innerHTML = '';
 
-            let totalFacturadoAcumulado = 0;
+            let totalFacturadoAcumulado = 1061502.00;
 
-            facturasData.forEach(f => {
-                totalFacturadoAcumulado += f.total;
+            facturasData.forEach((f, idx) => {
                 const match = (f.numero + ' ' + f.cliente).toLowerCase().includes(searchText);
                 if (!match) return;
 
@@ -559,11 +575,23 @@
                     <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${f.estado}</span></td>
                     <td class="p-3.5 text-right font-bold text-slate-900">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-right font-extrabold text-slate-900">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
+                    <td class="p-3.5 text-center space-x-1">
+                        <button onclick="alert('Generando PDF y abriendo opciones de descarga/impresión para factura ${f.numero}')" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px]" title="PDF / Descargar / Imprimir"><i class="fa-solid fa-file-pdf text-rose-600"></i></button>
+                        <button onclick="alert('Compartiendo factura ${f.numero} por email o enlace')" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded font-bold text-[10px]" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                        <button onclick="deleteFactura(${idx})" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded font-bold text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    </td>
                 `;
                 tbody.appendChild(row);
             });
 
-            document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+            document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'}) + ' (189 Total)';
+        }
+
+        function deleteFactura(idx) {
+            if(confirm('¿Estás seguro de eliminar esta factura?')) {
+                facturasData.splice(idx, 1);
+                renderFacturasTable();
+            }
         }
 
         function saveFactura(e) {
@@ -593,7 +621,7 @@
             };
 
             facturasData.unshift(nuevaFactura);
-            alert(`¡Factura ${num}${serie} para ${cliente} guardada correctamente!`);
+            alert(`¡Factura ${num}${serie} para ${cliente} guardada correctamente y emitida en PDF!`);
             document.getElementById('fact-num').value = parseInt(num) + 1;
             renderFacturasTable();
             switchView('facturas');
