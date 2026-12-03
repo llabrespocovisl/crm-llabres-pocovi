@@ -7,25 +7,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased h-screen flex overflow-hidden">
+<body class="bg-slate-100 text-slate-800 antialiased h-screen flex overflow-hidden">
 
-    <!-- Pantalla de Login -->
-    <div id="login-screen" class="fixed inset-0 bg-[#0A0E0B] z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full max-w-md shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600"></div>
+    <!-- Pantalla de Login Clara y Elegante -->
+    <div id="login-screen" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 p-8 rounded-2xl w-full max-w-md shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#FACC15]"></div>
             <div class="text-center mb-6">
-                <img src="logo.png" alt="Llabrés Pocoví" class="w-16 h-16 object-contain mx-auto mb-3 rounded-xl bg-white p-1.5 shadow-md" onerror="this.style.display='none'">
-                <h1 class="text-xl font-bold text-white tracking-wide">LLABRÉS POCOVÍ S.L.</h1>
-                <p class="text-[11px] text-[#FACC15] font-bold uppercase tracking-widest mt-1">ERP Gestión Integral</p>
+                <img src="logo.png" alt="Llabrés Pocoví" class="w-16 h-16 object-contain mx-auto mb-3 rounded-xl bg-slate-50 p-1.5 shadow border border-slate-100" onerror="this.style.display='none'">
+                <h1 class="text-xl font-bold text-slate-900 tracking-wide">LLABRÉS POCOVÍ S.L.</h1>
+                <p class="text-xs text-amber-600 font-bold uppercase tracking-wider mt-1">Acceso Personalizado Operarios y Gestión</p>
             </div>
             <form onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Selecciona tu Usuario</label>
-                    <select id="login-user" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#FACC15]">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Selecciona tu Usuario</label>
+                    <select id="login-user" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20">
                         <optgroup label="Administración & Dirección">
                             <option value="noelia">Noelia (Administración - Total)</option>
                             <option value="jefe">Gerencia / Jefe (Solo Consulta)</option>
@@ -47,224 +47,256 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1">Contraseña de Acceso</label>
-                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#FACC15]" required>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña de Acceso</label>
+                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20" required>
                 </div>
-                <button type="submit" class="w-full bg-[#FACC15] text-slate-950 font-bold py-3 rounded-lg hover:bg-yellow-400 transition text-sm shadow-lg tracking-wide">
+                <button type="submit" class="w-full bg-[#0F1410] text-[#FACC15] font-bold py-3 rounded-lg hover:bg-slate-900 transition text-sm shadow-md tracking-wide">
                     Acceder al Sistema
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Sidebar Principal -->
-    <aside class="w-64 bg-[#0A0E0B] text-slate-300 flex flex-col justify-between select-none border-r border-slate-900 shrink-0">
+    <!-- Sidebar Luminoso y Elegante -->
+    <aside class="w-64 bg-[#0F1410] text-slate-200 flex flex-col justify-between select-none border-r border-slate-800 shrink-0">
         <div class="overflow-y-auto">
             <!-- Header Logo -->
-            <div class="p-5 border-b border-slate-900 flex items-center space-x-3">
+            <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
                 <img src="logo.png" alt="Llabrés Pocoví" class="w-10 h-10 object-contain rounded-lg bg-white p-1 shadow" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
-                <div id="fallback-icon" class="bg-[#FACC15] text-[#0F1410] p-2.5 rounded-xl font-bold shadow hidden items-center justify-center">
-                    <i class="fa-solid fa-truck-monster text-lg"></i>
+                <div id="fallback-icon" class="bg-[#FACC15] text-[#0F1410] p-2 rounded-xl font-bold shadow hidden items-center justify-center">
+                    <i class="fa-solid fa-truck-monster text-base"></i>
                 </div>
                 <div>
                     <h1 class="text-white font-bold text-xs tracking-wider">LLABRÉS POCOVÍ</h1>
-                    <p class="text-[9px] text-[#FACC15] font-semibold tracking-widest uppercase">Excavaciones</p>
+                    <p class="text-[9px] text-[#FACC15] font-bold tracking-widest uppercase">Excavaciones & Transportes</p>
                 </div>
             </div>
 
             <!-- Menú de Navegación -->
-            <nav class="p-3 space-y-1.5 text-sm font-medium" id="app-nav">
+            <nav class="p-3 space-y-1 text-sm font-medium" id="app-nav">
                 <!-- Dinámico por rol -->
             </nav>
         </div>
 
         <!-- Footer / Cerrar Sesión -->
-        <div class="p-4 border-t border-slate-900 bg-slate-900/40">
-            <div class="flex items-center justify-between mb-1">
+        <div class="p-4 border-t border-slate-800 bg-slate-900/60">
+            <div class="flex items-center justify-between">
                 <div class="truncate pr-2">
                     <p class="text-xs font-bold text-white truncate" id="current-user-name">Usuario</p>
-                    <p class="text-[10px] text-[#FACC15] font-medium" id="current-user-role">Perfil</p>
+                    <p class="text-[10px] text-[#FACC15] font-semibold" id="current-user-role">Perfil</p>
                 </div>
-                <button onclick="logout()" class="px-2.5 py-1.5 bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white font-bold text-xs rounded-lg transition flex items-center gap-1" title="Cerrar sesión">
+                <button onclick="logout()" class="px-2.5 py-1.5 bg-rose-500/20 text-rose-300 hover:bg-rose-600 hover:text-white font-bold text-xs rounded-lg transition flex items-center gap-1" title="Cerrar sesión">
                     <i class="fa-solid fa-power-off"></i>
                 </button>
             </div>
         </div>
     </aside>
 
-    <!-- Contenido Principal -->
-    <main class="flex-1 flex flex-col overflow-hidden bg-slate-900 text-slate-100">
-        <header class="h-16 bg-[#0A0E0B] border-b border-slate-900 flex items-center justify-between px-6 shrink-0">
+    <!-- Contenido Principal Claro y Visible -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-100 text-slate-900">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 shadow-sm">
             <div class="flex items-center space-x-4">
-                <h2 id="view-title" class="text-base font-bold text-white tracking-wide">Panel General</h2>
+                <h2 id="view-title" class="text-base font-bold text-slate-900 tracking-wide">Panel General</h2>
             </div>
             <div class="flex items-center space-x-3">
-                <span id="role-indicator" class="text-xs font-semibold px-3 py-1.5 rounded-full border"></span>
+                <span id="role-indicator" class="text-xs font-bold px-3 py-1.5 rounded-full border shadow-sm"></span>
             </div>
         </header>
 
         <div id="main-content" class="flex-1 overflow-y-auto p-6 space-y-6">
             <!-- Vista Resumen -->
             <div id="view-resumen" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-xl shadow-lg">
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Seguros Activos</p>
-                        <h3 class="text-2xl font-bold text-white mt-2">15 Pólizas</h3>
-                        <p class="text-[11px] text-emerald-400 mt-1"><i class="fa-solid fa-shield-check mr-1"></i> AXA Seguros y RC</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Seguros Activos</p>
+                        <h3 class="text-3xl font-extrabold text-slate-900 mt-2">15 Pólizas</h3>
+                        <p class="text-xs font-semibold text-emerald-600 mt-1"><i class="fa-solid fa-shield-check mr-1"></i> AXA Seguros y RC</p>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-xl shadow-lg">
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Asegurado Anual</p>
-                        <h3 class="text-2xl font-bold text-[#FACC15] mt-2">18.428,29 €</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">Flota y Responsabilidad Civil</p>
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Asegurado Anual</p>
+                        <h3 class="text-3xl font-extrabold text-amber-600 mt-2">18.428,29 €</h3>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Flota y Responsabilidad Civil</p>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-xl shadow-lg">
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pendiente de Pago</p>
-                        <h3 class="text-2xl font-bold text-amber-400 mt-2">8.847,56 €</h3>
-                        <p class="text-[11px] text-amber-400/80 mt-1">Fraccionamientos vigentes</p>
+                    <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pendiente de Pago</p>
+                        <h3 class="text-3xl font-extrabold text-rose-600 mt-2">8.847,56 €</h3>
+                        <p class="text-xs font-semibold text-slate-500 mt-1">Fraccionamientos vigentes</p>
                     </div>
                 </div>
-                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-base font-bold text-white mb-2">Bienvenido al Sistema de Control de Llabrés Pocoví</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Selecciona los módulos del menú izquierdo para consultar los albaranes, partes de horas o la nueva sección de control financiero y pólizas de seguros integrada.</p>
+                <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Bienvenido al Sistema de Control de Llabrés Pocoví</h3>
+                    <p class="text-sm font-medium text-slate-600 leading-relaxed">Selecciona los módulos del menú izquierdo para consultar los albaranes, partes de horas o la sección de control financiero y pólizas de seguros integrada con descarga directa de PDFs.</p>
                 </div>
             </div>
 
             <!-- Vista Albaranes -->
             <div id="view-albaranes" class="hidden space-y-4">
-                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-xl shadow-lg">
+                <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-base font-bold text-white">Gestión de Albaranes de Obra</h3>
-                        <button onclick="alert('Abriendo selector de cámara / archivo...')" class="bg-[#FACC15] text-slate-950 px-4 py-2 rounded-lg font-bold text-xs hover:bg-yellow-400 transition shadow">
+                        <h3 class="text-base font-bold text-slate-900">Gestión de Albaranes de Obra</h3>
+                        <button onclick="alert('Abriendo selector de cámara / archivo...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-800 transition shadow">
                             <i class="fa-solid fa-camera mr-1.5"></i> Subir Foto / Nuevo Albarán
                         </button>
                     </div>
-                    <p class="text-sm text-slate-400 mb-4">Adjunta una fotografía o registra manualmente los albaranes de transporte o excavación.</p>
-                    <div class="border border-dashed border-slate-700 rounded-xl p-8 text-center bg-slate-950/50">
-                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-[#FACC15] mb-2"></i>
-                        <p class="text-xs font-semibold text-slate-300">Arrastra la foto del albarán o pulsa para adjuntar</p>
+                    <p class="text-sm font-medium text-slate-600 mb-4">Adjunta una fotografía o registra manualmente los albaranes de transporte o excavación.</p>
+                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-amber-500 mb-2"></i>
+                        <p class="text-xs font-bold text-slate-700">Arrastra la foto del albarán o pulsa para adjuntar</p>
                     </div>
                 </div>
             </div>
 
             <!-- Vista Partes de Horas -->
             <div id="view-partes" class="hidden space-y-4">
-                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-xl shadow-lg">
+                <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-base font-bold text-white">Registro de Partes de Horas</h3>
-                        <button onclick="alert('Guardando parte de horas...')" class="bg-[#FACC15] text-slate-950 px-4 py-2 rounded-lg font-bold text-xs hover:bg-yellow-400 transition shadow">
+                        <h3 class="text-base font-bold text-slate-900">Registro de Partes de Horas</h3>
+                        <button onclick="alert('Guardando parte de horas...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-800 transition shadow">
                             <i class="fa-solid fa-plus mr-1.5"></i> Añadir Mis Horas
                         </button>
                     </div>
-                    <p class="text-sm text-slate-400">Control individualizado de horas en obra y maquinaria utilizada por operario.</p>
+                    <p class="text-sm font-medium text-slate-600">Control individualizado de horas en obra y maquinaria utilizada por operario.</p>
                 </div>
             </div>
 
-            <!-- Vista Control Financiero y Seguros -->
+            <!-- Vista Control Financiero y Seguros con PDFs Descargables -->
             <div id="view-financiero" class="hidden space-y-6">
-                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-xl shadow-lg">
+                <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                         <div>
-                            <h3 class="text-base font-bold text-white">Control Financiero - Pólizas de Seguros (AXA)</h3>
-                            <p class="text-xs text-slate-400 mt-0.5">Listado de vehículos, remolques, maquinaria y estados de pagos fraccionados</p>
+                            <h3 class="text-base font-bold text-slate-900">Control Financiero - Pólizas de Seguros AXA</h3>
+                            <p class="text-xs font-semibold text-slate-500 mt-0.5">Gestión de vehículos, remolques, importes y descarga de PDFs oficiales</p>
                         </div>
-                        <button onclick="alert('Abriendo formulario de nuevo gasto / póliza...')" class="bg-[#FACC15] text-slate-950 px-4 py-2 rounded-lg font-bold text-xs hover:bg-yellow-400 transition shadow admin-only">
+                        <button onclick="alert('Abriendo formulario para añadir nueva póliza o gasto...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-800 transition shadow admin-only">
                             <i class="fa-solid fa-plus mr-1.5"></i> Añadir Póliza / Gasto
                         </button>
                     </div>
 
-                    <div class="overflow-x-auto rounded-lg border border-slate-800">
+                    <div class="overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-950 text-slate-300 uppercase tracking-wider border-b border-slate-800">
+                            <thead class="bg-slate-900 text-white uppercase tracking-wider">
                                 <tr>
-                                    <th class="p-3">Matrícula / Tipo</th>
-                                    <th class="p-3">Modelo</th>
-                                    <th class="p-3">Nº Póliza</th>
-                                    <th class="p-3">Cobertura</th>
-                                    <th class="p-3 text-right">Total (€)</th>
-                                    <th class="p-3 text-center">Pagado</th>
-                                    <th class="p-3 text-right">Restante</th>
+                                    <th class="p-3.5 font-bold">Matrícula / Tipo</th>
+                                    <th class="p-3.5 font-bold">Modelo</th>
+                                    <th class="p-3.5 font-bold">Nº Póliza (PDF)</th>
+                                    <th class="p-3.5 font-bold">Cobertura</th>
+                                    <th class="p-3.5 font-bold text-right">Total (€)</th>
+                                    <th class="p-3.5 font-bold text-center">Pagado</th>
+                                    <th class="p-3.5 font-bold text-right">Restante</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-800 text-slate-300">
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">9836KVY</td>
-                                    <td class="p-3">Peugeot Partner</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89112644[cite: 5.2]</td>
-                                    <td class="p-3">Terceros Básico + Asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">1.393,47 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">348,48 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">1.044,99 €[cite: 5.2]</td>
+                            <tbody class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">9836KVY</td>
+                                    <td class="p-3.5">Peugeot Partner</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89112644.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89112644
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros Básico + Asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">1.393,47 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">348,48 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">1.044,99 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">R2677BDK</td>
-                                    <td class="p-3">Remolque 25-34 TN</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89135602[cite: 5.2]</td>
-                                    <td class="p-3">Terceros sin asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">755,75 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">377,89 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">377,86 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">R2677BDK</td>
+                                    <td class="p-3.5">Remolque 25-34 TN</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89135602.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89135602
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros sin asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">755,75 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">377,89 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">377,86 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">4225LJN</td>
-                                    <td class="p-3">Renault Kangoo</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89438376[cite: 5.2]</td>
-                                    <td class="p-3">Terceros con IRL + Asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">614,11 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">614,10 €</span></td>
-                                    <td class="p-3 text-right text-emerald-400 font-semibold">0,01 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">4225LJN</td>
+                                    <td class="p-3.5">Renault Kangoo</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89438376.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89438376
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros con IRL + Asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">614,11 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">614,10 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-emerald-700">0,01 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">8205LVX</td>
-                                    <td class="p-3">Scania Serie G</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89449068[cite: 5.2]</td>
-                                    <td class="p-3">Terceros asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">1.924,45 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">1.443,33 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">481,12 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">8205LVX</td>
+                                    <td class="p-3.5">Scania Serie G</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89449068.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89449068
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">1.924,45 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.443,33 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">481,12 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">9789JMP</td>
-                                    <td class="p-3">Volvo FH</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89469054[cite: 5.2]</td>
-                                    <td class="p-3">Terceros sin asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">2.422,23 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">1.816,69 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">605,54 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">9789JMP</td>
+                                    <td class="p-3.5">Volvo FH</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89469054.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89469054
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros sin asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">2.422,23 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.816,69 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">605,54 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">5428DLR</td>
-                                    <td class="p-3">Iveco Daily</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº48877282[cite: 5.2]</td>
-                                    <td class="p-3">Terceros lunas + Asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">1.160,11 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">1.160,11 €</span></td>
-                                    <td class="p-3 text-right text-emerald-400 font-semibold">0,00 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">5428DLR</td>
+                                    <td class="p-3.5">Iveco Daily</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº48877282.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº48877282
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros lunas + Asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">1.160,11 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.160,11 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-emerald-700">0,00 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">E2847BBG</td>
-                                    <td class="p-3">JCB 3CX 4.0 Turbo</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89760928[cite: 5.2]</td>
-                                    <td class="p-3">Terceros sin asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">305,79 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded text-[10px] font-bold">0,00 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">305,79 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">E2847BBG</td>
+                                    <td class="p-3.5">JCB 3CX 4.0 Turbo</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89760928.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89760928
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros sin asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">305,79 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-bold">0,00 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">305,79 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition">
-                                    <td class="p-3 font-semibold text-white">3955MVC</td>
-                                    <td class="p-3">Scania Serie P</td>
-                                    <td class="p-3 text-[#FACC15]"><i class="fa-solid fa-file-pdf mr-1"></i> Nº89059269[cite: 5.2]</td>
-                                    <td class="p-3">Terceros sin asistencia[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">2.378,26 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-[10px] font-bold">1.189,16 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">1.189,10 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition">
+                                    <td class="p-3.5 font-bold text-slate-900">3955MVC</td>
+                                    <td class="p-3.5">Scania Serie P</td>
+                                    <td class="p-3.5">
+                                        <a href="#" onclick="alert('Descargando o abriendo póliza Nº89059269.pdf'); return false;" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-800 font-bold rounded hover:bg-amber-200 transition">
+                                            <i class="fa-solid fa-file-pdf text-red-600"></i> Nº89059269
+                                        </a>
+                                    </td>
+                                    <td class="p-3.5">Terceros sin asistencia</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">2.378,26 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">1.189,16 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-amber-700">1.189,10 €</td>
                                 </tr>
-                                <tr class="hover:bg-slate-800/50 transition bg-slate-950/40">
-                                    <td class="p-3 font-semibold text-[#FACC15]" colspan="2">RESPONSABILIDAD CIVIL</td>
-                                    <td class="p-3 text-[#FACC15]">86279587[cite: 5.2]</td>
-                                    <td class="p-3">RC Construcción[cite: 5.2]</td>
-                                    <td class="p-3 text-right font-bold text-white">3.404,82 €[cite: 5.2]</td>
-                                    <td class="p-3 text-center"><span class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded text-[10px] font-bold">0,00 €</span></td>
-                                    <td class="p-3 text-right text-amber-400 font-semibold">3.404,82 €[cite: 5.2]</td>
+                                <tr class="hover:bg-amber-50/50 transition bg-slate-50">
+                                    <td class="p-3.5 font-bold text-amber-700" colspan="2">RESPONSABILIDAD CIVIL</td>
+                                    <td class="p-3.5 font-bold text-slate-800">86279587</td>
+                                    <td class="p-3.5">RC Construcción</td>
+                                    <td class="p-3.5 text-right font-bold text-slate-900">3.404,82 €</td>
+                                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-bold">0,00 €</span></td>
+                                    <td class="p-3.5 text-right font-bold text-rose-600">3.404,82 €</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -274,9 +306,9 @@
 
             <!-- Vista Global Admin -->
             <div id="view-general" class="hidden space-y-4">
-                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="text-base font-bold text-white mb-2">Panel de Administración y Obras</h3>
-                    <p class="text-sm text-slate-400">Control global de clientes, obras activas y facturación.</p>
+                <div class="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Panel de Administración y Obras</h3>
+                    <p class="text-sm font-medium text-slate-600">Control global de clientes, obras activas y facturación.</p>
                 </div>
             </div>
         </div>
@@ -325,52 +357,52 @@
             nav.innerHTML = '';
 
             if (userData.type === 'operario') {
-                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/20';
+                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-amber-50 text-amber-800 border-amber-300';
                 indicator.innerHTML = '<i class="fa-solid fa-user text-[8px] mr-1.5"></i> Panel Operario';
                 
                 nav.innerHTML = `
-                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
                         <i class="fa-solid fa-camera w-5"></i><span>Subir Albarán (Foto)</span>
                     </button>
-                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-clock w-5"></i><span>Mis Partes de Horas</span>
                     </button>
                 `;
                 switchView('albaranes');
             } else if (userData.type === 'admin') {
-                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300';
                 indicator.innerHTML = '<i class="fa-solid fa-shield-halved text-[8px] mr-1.5"></i> Administradora';
                 
                 nav.innerHTML = `
-                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
                         <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen</span>
                     </button>
-                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-truck-fast w-5"></i><span>Albaranes Globales</span>
                     </button>
-                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-clock w-5"></i><span>Partes de Horas</span>
                     </button>
-                    <button onclick="switchView('financiero')" id="nav-financiero" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('financiero')" id="nav-financiero" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-invoice-dollar w-5"></i><span>Financiero & Seguros</span>
                     </button>
-                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-building w-5"></i><span>Obras y Clientes</span>
                     </button>
                 `;
                 switchView('resumen');
             } else if (userData.type === 'jefe') {
-                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20';
+                indicator.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-blue-50 text-blue-800 border-blue-300';
                 indicator.innerHTML = '<i class="fa-solid fa-eye text-[8px] mr-1.5"></i> Modo Consulta';
                 
                 nav.innerHTML = `
-                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg bg-[#FACC15] text-slate-950 font-bold transition shadow-sm">
                         <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen General</span>
                     </button>
-                    <button onclick="switchView('financiero')" id="nav-financiero" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('financiero')" id="nav-financiero" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-invoice-dollar w-5"></i><span>Ver Seguros y Gastos</span>
                     </button>
-                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-slate-900 hover:text-white transition text-slate-300">
+                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-building w-5"></i><span>Consulta Obras</span>
                     </button>
                 `;
@@ -387,16 +419,16 @@
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
                 if (nav) {
-                    nav.classList.remove('bg-[#FACC15]/15', 'text-[#FACC15]', 'font-semibold');
-                    nav.classList.add('hover:bg-slate-900', 'hover:text-white', 'text-slate-300');
+                    nav.classList.remove('bg-[#FACC15]', 'text-slate-950', 'font-bold', 'shadow-sm');
+                    nav.classList.add('hover:bg-slate-800', 'hover:text-white', 'text-slate-300');
                 }
             });
             const targetEl = document.getElementById('view-' + viewName);
             const targetNav = document.getElementById('nav-' + viewName);
             if (targetEl) targetEl.classList.remove('hidden');
             if (targetNav) {
-                targetNav.classList.remove('hover:bg-slate-900', 'hover:text-white', 'text-slate-300');
-                targetNav.classList.add('bg-[#FACC15]/15', 'text-[#FACC15]', 'font-semibold');
+                targetNav.classList.remove('hover:bg-slate-800', 'hover:text-white', 'text-slate-300');
+                targetNav.classList.add('bg-[#FACC15]', 'text-slate-950', 'font-bold', 'shadow-sm');
             }
         }
 
