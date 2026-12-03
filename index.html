@@ -19,23 +19,25 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased h-screen flex overflow-hidden">
 
-    <!-- Sidebar Estilo Atrio / Llabrés Pocoví -->
-    <aside class="w-64 bg-[#111813] text-slate-300 flex flex-col justify-between select-none border-r border-slate-800 shrink-0">
+    <!-- Sidebar Estilo Corporativo Llabrés Pocoví -->
+    <aside class="w-64 bg-[#0F1410] text-slate-300 flex flex-col justify-between select-none border-r border-slate-800 shrink-0">
         <div class="overflow-y-auto">
-            <!-- Header Logo -->
+            <!-- Header Logo Corporativo -->
             <div class="p-5 border-b border-slate-800/80 flex items-center space-x-3">
-                <div class="bg-amber-400 text-slate-950 p-2 rounded-lg font-bold">
-                    <i class="fa-solid fa-truck-monster"></i>
+                <!-- Si subes tu logo como 'logo.png', se mostrará aquí automáticamente -->
+                <img src="logo.png" alt="Llabrés Pocoví" class="w-10 h-10 object-contain rounded-lg bg-white p-1" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
+                <div id="fallback-icon" class="bg-[#FACC15] text-[#0F1410] p-2.5 rounded-xl font-bold shadow-md hidden items-center justify-center">
+                    <i class="fa-solid fa-truck-monster text-lg"></i>
                 </div>
                 <div>
                     <h1 class="text-white font-bold text-sm tracking-wide">LLABRÉS POCOVÍ</h1>
-                    <p class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase">Gestión Integral</p>
+                    <p class="text-[10px] text-[#FACC15] font-semibold tracking-wider uppercase">Excavaciones & Transportes</p>
                 </div>
             </div>
 
             <!-- Menu Navigation -->
             <nav class="p-3 space-y-1 text-sm font-medium">
-                <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-amber-400/15 text-amber-400 font-semibold transition">
+                <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
                     <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen</span>
                 </button>
                 <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
@@ -81,990 +83,96 @@
                     <p class="text-xs font-bold text-white">LLABRÉS POCOVÍ</p>
                     <p class="text-[10px] text-slate-400 truncate">administracion@llabrespocovi.com</p>
                 </div>
-                <button onclick="toggleRole()" id="role-badge" class="px-2 py-1 bg-amber-400 text-slate-950 font-bold text-[10px] rounded uppercase tracking-wider cursor-pointer" title="Clic para cambiar entre Admin y Jefe">Admin</button>
+                <button onclick="toggleRole()" id="role-badge" class="px-2 py-1 bg-[#FACC15] text-slate-950 font-bold text-[10px] rounded uppercase tracking-wider cursor-pointer" title="Cambiar rol">Admin</button>
             </div>
             <div class="text-[10px] text-slate-400 bg-slate-800/80 p-2 rounded border border-slate-700/50 flex items-center justify-between">
                 <span id="role-text">Modo Administrador</span>
-                <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                <i class="fa-solid fa-shield-halved text-[#FACC15]"></i>
             </div>
         </div>
     </aside>
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col overflow-hidden bg-slate-50">
-        <!-- Boss Banner -->
-        <div id="boss-banner" class="hidden bg-amber-400 text-slate-950 px-6 py-2 text-xs font-semibold flex items-center justify-between">
-            <span><i class="fa-solid fa-eye mr-2"></i> MODO SUPERVISOR / JEFE (SOLO LECTURA) — Los botones de creación y borrado están bloqueados.</span>
-            <button onclick="toggleRole()" class="underline font-bold">Volver a Admin</button>
-        </div>
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 shadow-sm">
+            <div class="flex items-center space-x-4">
+                <h2 id="view-title" class="text-lg font-bold text-slate-800">Panel de Resumen y Control</h2>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="text-xs text-slate-500 font-medium bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                    <i class="fa-solid fa-circle text-emerald-500 text-[8px] mr-1.5"></i> Sistema Activo
+                </span>
+            </div>
+        </header>
 
-        <main class="flex-1 overflow-y-auto p-8">
-
-            <!-- 1. RESUMEN -->
+        <div id="main-content" class="flex-1 overflow-y-auto p-6">
+            <!-- Vista de Resumen Inicial -->
             <div id="view-resumen" class="space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">PANEL DIRECTIVO</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Resumen Financiero & Operativo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Obras Activas</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-2" id="kpi-obras">0</h3>
                     </div>
-                    <div class="flex space-x-2">
-                        <button onclick="openModal('modal-factura')" class="admin-only bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition"><i class="fa-solid fa-plus mr-1"></i> Nueva Factura</button>
-                        <button onclick="openModal('modal-gasto')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition"><i class="fa-solid fa-plus mr-1"></i> Nuevo Gasto</button>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Albaranes Pendientes</p>
+                        <h3 class="text-2xl font-bold text-amber-600 mt-2" id="kpi-albaranes">0 €</h3>
                     </div>
-                </div>
-
-                <!-- KPIs Dinámicos -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Facturación Total (c/IVA)</p>
-                        <p class="text-2xl font-bold text-slate-900 mt-1" id="kpi-ventas">0,00 €</p>
-                        <p class="text-xs text-slate-400 mt-1" id="kpi-ventas-base">Base: 0,00 € | IVA: 0,00 €</p>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Facturado Mes</p>
+                        <h3 class="text-2xl font-bold text-emerald-600 mt-2" id="kpi-facturado">0 €</h3>
                     </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Gastos Totales (c/IVA)</p>
-                        <p class="text-2xl font-bold text-rose-600 mt-1" id="kpi-gastos">0,00 €</p>
-                        <p class="text-xs text-slate-400 mt-1" id="kpi-gastos-base">Base: 0,00 € | IVA: 0,00 €</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Pendiente de Cobro</p>
-                        <p class="text-2xl font-bold text-amber-600 mt-1" id="kpi-pendiente">0,00 €</p>
-                        <p class="text-xs text-slate-400 mt-1" id="kpi-iva-liquidar">IVA Trimestral Est.: 0,00 €</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Resultado Neto Operativo</p>
-                        <p class="text-2xl font-bold text-emerald-600 mt-1" id="kpi-resultado">0,00 €</p>
-                        <p class="text-xs text-slate-400 mt-1">Ventas Base - Gastos Base</p>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Vehículos en Flota</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-2" id="kpi-vehiculos">0</h3>
                     </div>
                 </div>
-
-                <!-- Desglose visual -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs lg:col-span-2">
-                        <h3 class="font-bold text-slate-900 mb-4">Desglose de Gastos por Categoría</h3>
-                        <div id="gastos-breakdown" class="space-y-4"></div>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-bold text-slate-900 mb-4">Estado de Recursos</h3>
-                            <div class="space-y-3 text-sm">
-                                <div class="flex justify-between p-3 bg-slate-50 rounded-xl">
-                                    <span class="text-slate-600"><i class="fa-solid fa-hard-hat mr-2 text-amber-500"></i>Obras Activas</span>
-                                    <span class="font-bold" id="stat-obras">0</span>
-                                </div>
-                                <div class="flex justify-between p-3 bg-slate-50 rounded-xl">
-                                    <span class="text-slate-600"><i class="fa-solid fa-truck mr-2 text-slate-800"></i>Vehículos / Máquinas</span>
-                                    <span class="font-bold" id="stat-vehiculos">0</span>
-                                </div>
-                                <div class="flex justify-between p-3 bg-slate-50 rounded-xl">
-                                    <span class="text-slate-600"><i class="fa-solid fa-users mr-2 text-blue-600"></i>Operarios en Plantilla</span>
-                                    <span class="font-bold" id="stat-operarios">0</span>
-                                </div>
-                                <div class="flex justify-between p-3 bg-slate-50 rounded-xl">
-                                    <span class="text-slate-600"><i class="fa-solid fa-building mr-2 text-emerald-600"></i>Clientes Registrados</span>
-                                    <span class="font-bold" id="stat-clientes">0</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button onclick="cargarDatosDemo()" class="admin-only mt-4 w-full py-2 border border-slate-300 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Cargar datos de ejemplo
-                        </button>
-                    </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-2">Bienvenido al ERP de Llabrés Pocoví</h3>
+                    <p class="text-sm text-slate-600">Utiliza el menú lateral izquierdo para navegar entre los diferentes módulos (Obras, Albaranes, Facturas, Vehículos, etc.). Todo lo que guardes se almacenará de forma segura en tu navegador.</p>
                 </div>
             </div>
 
-            <!-- 2. OBRAS -->
-            <div id="view-obras" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">OPERATIVA</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Obras</h2>
-                    </div>
-                    <button onclick="openModal('modal-obra')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nueva obra</button>
-                </div>
-                <div id="list-obras"></div>
-            </div>
-
-            <!-- 3. ALBARANES -->
-            <div id="view-albaranes" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">GESTIÓN</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Albaranes</h2>
-                    </div>
-                    <button onclick="openModal('modal-albaran')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo albarán</button>
-                </div>
-                <div id="list-albaranes"></div>
-            </div>
-
-            <!-- 4. FACTURAS -->
-            <div id="view-facturas" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">FACTURACIÓN</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Facturas</h2>
-                    </div>
-                    <button onclick="openModal('modal-factura')" class="admin-only bg-amber-400 hover:bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-bold shadow-xs">+ Emitir factura</button>
-                </div>
-                <div id="list-facturas"></div>
-            </div>
-
-            <!-- 5. PARTES DE HORAS -->
-            <div id="view-partes" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">CONTROL DIARIO</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Partes de horas</h2>
-                    </div>
-                    <button onclick="openModal('modal-parte')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo parte</button>
-                </div>
-                <div id="list-partes"></div>
-            </div>
-
-            <!-- 6. OPERARIOS & VACACIONES -->
-            <div id="view-operarios" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">RECURSOS HUMANOS</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Operarios & Vacaciones</h2>
-                    </div>
-                    <div class="flex space-x-2">
-                        <button onclick="openModal('modal-vacacion')" class="admin-only bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold">+ Asignar vacaciones</button>
-                        <button onclick="openModal('modal-operario')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo operario</button>
-                    </div>
-                </div>
-                <div id="list-operarios"></div>
-                <div class="pt-4">
-                    <h3 class="text-lg font-bold text-slate-900 mb-3">Cuadrante de Vacaciones y Permisos</h3>
-                    <div id="list-vacaciones"></div>
-                </div>
-            </div>
-
-            <!-- 7. VEHÍCULOS -->
-            <div id="view-vehiculos" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">RECURSOS</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Vehículos</h2>
-                        <p class="text-sm text-slate-500 mt-1">Camiones, furgonetas y maquinaria que asignas en los partes de horas.</p>
-                    </div>
-                    <button onclick="openModal('modal-vehiculo')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo vehículo</button>
-                </div>
-                <div id="list-vehiculos"></div>
-            </div>
-
-            <!-- 8. CLIENTES -->
-            <div id="view-clientes" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">COMERCIAL</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Clientes</h2>
-                    </div>
-                    <button onclick="openModal('modal-cliente')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo cliente</button>
-                </div>
-                <div id="list-clientes"></div>
-            </div>
-
-            <!-- 9. GASTOS -->
-            <div id="view-gastos" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">CONTABILIDAD</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Gastos (Fijos, Gasoil, Proveedores)</h2>
-                    </div>
-                    <button onclick="openModal('modal-gasto')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Registrar gasto</button>
-                </div>
-                <div id="list-gastos"></div>
-            </div>
-
-            <!-- 10. CATÁLOGO -->
-            <div id="view-catalogo" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase">PRECIOS</p>
-                        <h2 class="text-3xl font-bold text-slate-900">Catálogo de Servicios y Tarifas</h2>
-                    </div>
-                    <button onclick="openModal('modal-catalogo')" class="admin-only bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ Nuevo concepto</button>
-                </div>
-                <div id="list-catalogo"></div>
-            </div>
-
-            <!-- 11. VIABILIDAD -->
-            <div id="view-viabilidad" class="hidden space-y-6">
-                <div>
-                    <p class="text-xs font-semibold text-slate-400 uppercase">ANÁLISIS</p>
-                    <h2 class="text-3xl font-bold text-slate-900">Viabilidad y Rentabilidad</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="viabilidad-cards"></div>
-            </div>
-
-            <!-- 12. AJUSTES & COPIA DE SEGURIDAD -->
-            <div id="view-ajustes" class="hidden space-y-6">
-                <div>
-                    <p class="text-xs font-semibold text-slate-400 uppercase">SISTEMA</p>
-                    <h2 class="text-3xl font-bold text-slate-900">Ajustes y Copias de Seguridad</h2>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
-                        <h3 class="font-bold text-slate-900">Datos Fiscales de la Empresa (Para Facturas)</h3>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Razón Social</label>
-                            <input type="text" id="cfg-nombre" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">CIF</label>
-                                <input type="text" id="cfg-cif" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Teléfono</label>
-                                <input type="text" id="cfg-tel" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Dirección Fiscal</label>
-                            <input type="text" id="cfg-dir" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">IBAN Transferencias</label>
-                            <input type="text" id="cfg-iban" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                        </div>
-                        <button onclick="saveConfig()" class="admin-only bg-[#111813] text-white px-5 py-2.5 rounded-xl text-xs font-semibold">Guardar Datos Fiscales</button>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
-                        <h3 class="font-bold text-slate-900">Base de Datos (Exportar / Importar)</h3>
-                        <p class="text-xs text-slate-500">Todos tus datos se guardan automáticamente en este navegador. Descarga una copia de seguridad periódica para pasarla a otro ordenador o guardarla en Drive.</p>
-                        <div class="flex flex-wrap gap-3 pt-2">
-                            <button onclick="exportBackup()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold"><i class="fa-solid fa-download mr-1"></i> Descargar Copia (.json)</button>
-                            <label class="admin-only bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
-                                <i class="fa-solid fa-upload mr-1"></i> Restaurar Copia
-                                <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
-                            </label>
-                        </div>
-                        <div class="pt-6 border-t border-slate-100">
-                            <button onclick="resetAllData()" class="admin-only text-rose-600 hover:underline text-xs font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Vaciar toda la base de datos (Empezar de 0)</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-    </div>
-
-    <!-- ================= MODALES DE CREACIÓN ================= -->
-
-    <!-- Modal Vehículo -->
-    <div id="modal-vehiculo" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nuevo Vehículo / Maquinaria</h3>
-            <input type="text" id="f-veh-mat" placeholder="Matrícula / Código (Ej: IB-4521-X)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="text" id="f-veh-mod" placeholder="Modelo (Ej: Camión Bañera 3 Ejes)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <select id="f-veh-tipo" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <option>Camión / Bañera</option>
-                <option>Retroexcavadora / Pala</option>
-                <option>Furgoneta</option>
-            </select>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addVehiculo()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar</button>
-            </div>
+            <!-- Contenedores para las demás vistas -->
+            <div id="view-obras" class="hidden"></div>
+            <div id="view-albaranes" class="hidden"></div>
+            <div id="view-facturas" class="hidden"></div>
+            <div id="view-partes" class="hidden"></div>
+            <div id="view-operarios" class="hidden"></div>
+            <div id="view-vehiculos" class="hidden"></div>
+            <div id="view-clientes" class="hidden"></div>
+            <div id="view-gastos" class="hidden"></div>
+            <div id="view-catalogo" class="hidden"></div>
+            <div id="view-viabilidad" class="hidden"></div>
+            <div id="view-ajustes" class="hidden"></div>
         </div>
-    </div>
-
-    <!-- Modal Cliente -->
-    <div id="modal-cliente" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nuevo Cliente</h3>
-            <input type="text" id="f-cli-nom" placeholder="Nombre o Razón Social" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="text" id="f-cli-cif" placeholder="CIF / NIF" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="text" id="f-cli-dir" placeholder="Dirección completa y CP" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="grid grid-cols-2 gap-3">
-                <input type="text" id="f-cli-tel" placeholder="Teléfono" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <select id="f-cli-plazo" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    <option value="Contado">Contado</option>
-                    <option value="30 días">30 días</option>
-                    <option value="60 días">60 días</option>
-                </select>
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addCliente()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Obra -->
-    <div id="modal-obra" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nueva Obra</h3>
-            <input type="text" id="f-obr-nom" placeholder="Nombre / Ubicación (Ej: C/ Falguera 16)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <select id="f-obr-cli" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-clientes"></select>
-            <select id="f-obr-est" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <option>En curso</option>
-                <option>Pendiente inicio</option>
-                <option>Finalizada</option>
-            </select>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addObra()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Operario -->
-    <div id="modal-operario" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nuevo Operario</h3>
-            <input type="text" id="f-ope-nom" placeholder="Nombre y Apellidos" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="text" id="f-ope-cat" placeholder="Categoría (Ej: Chófer C+E / Maquinista)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="number" id="f-ope-cos" placeholder="Coste Mensual Empresa (€)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addOperario()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Vacaciones -->
-    <div id="modal-vacacion" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Asignar Vacaciones / Permiso</h3>
-            <select id="f-vac-ope" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-operarios"></select>
-            <div class="grid grid-cols-2 gap-3">
-                <div><label class="text-[10px] font-bold text-slate-500">DESDE</label><input type="date" id="f-vac-ini" class="w-full border border-slate-300 rounded-xl p-2 text-sm"></div>
-                <div><label class="text-[10px] font-bold text-slate-500">HASTA</label><input type="date" id="f-vac-fin" class="w-full border border-slate-300 rounded-xl p-2 text-sm"></div>
-            </div>
-            <input type="number" id="f-vac-dias" placeholder="Total días hábiles" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addVacacion()" class="px-5 py-2 bg-amber-400 text-slate-950 rounded-xl text-xs font-bold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Parte de Horas -->
-    <div id="modal-parte" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Registrar Parte de Horas</h3>
-            <input type="date" id="f-par-fec" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <select id="f-par-ope" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-operarios"></select>
-            <select id="f-par-veh" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-vehiculos"></select>
-            <select id="f-par-obr" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-obras"></select>
-            <input type="number" step="0.5" id="f-par-hor" placeholder="Horas trabajadas (Ej: 8)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addParte()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar Parte</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Albarán -->
-    <div id="modal-albaran" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nuevo Albarán</h3>
-            <div class="grid grid-cols-2 gap-3">
-                <input type="text" id="f-alb-num" placeholder="Nº Albarán (Ej: 013754)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <input type="date" id="f-alb-fec" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            </div>
-            <select id="f-alb-cli" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm select-clientes"></select>
-            <input type="text" id="f-alb-con" placeholder="Concepto (Ej: CAMIÓN 3 EJES)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="grid grid-cols-2 gap-3">
-                <input type="number" step="0.5" id="f-alb-can" placeholder="Horas / Cantidad (Ej: 10)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <input type="number" step="0.01" id="f-alb-pre" placeholder="Precio Unitario (€)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addAlbaran()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar Albarán</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Gasto -->
-    <div id="modal-gasto" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Registrar Gasto</h3>
-            <input type="text" id="f-gas-pro" placeholder="Proveedor / Organismo (Ej: Gasoil / AEAT / Nóminas)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <select id="f-gas-cat" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <option>Gasoil</option>
-                <option>Nóminas</option>
-                <option>Maquinaria / Vehículos</option>
-                <option>Impuestos / Seguros</option>
-                <option>Otros</option>
-            </select>
-            <div class="grid grid-cols-2 gap-3">
-                <input type="number" step="0.01" id="f-gas-bas" placeholder="Base Imponible (€)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                <select id="f-gas-iva" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-                    <option value="21">IVA 21%</option>
-                    <option value="10">IVA 10%</option>
-                    <option value="0">Exento (0%)</option>
-                </select>
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addGasto()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar Gasto</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Catálogo -->
-    <div id="modal-catalogo" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 class="font-bold text-lg text-slate-900">Nuevo Concepto en Catálogo</h3>
-            <input type="text" id="f-cat-nom" placeholder="Servicio (Ej: CAMIÓN 3 EJES)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <input type="number" step="0.01" id="f-cat-pre" placeholder="Tarifa por Hora / Unidad (€)" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addCatalogo()" class="px-5 py-2 bg-[#111813] text-white rounded-xl text-xs font-semibold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Emitir Factura Oficial -->
-    <div id="modal-factura" class="modal-backdrop fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-lg text-slate-900">Emitir Factura Oficial (Llabrés Pocoví S.L.)</h3>
-                <button onclick="closeModals()" class="text-slate-400 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase">Nº Factura</label>
-                    <input type="text" id="f-fac-num" placeholder="188-26" class="w-full border border-slate-300 rounded-xl p-2 text-sm font-bold">
-                </div>
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase">Fecha</label>
-                    <input type="date" id="f-fac-fec" class="w-full border border-slate-300 rounded-xl p-2 text-sm">
-                </div>
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase">Estado</label>
-                    <select id="f-fac-est" class="w-full border border-slate-300 rounded-xl p-2 text-sm">
-                        <option value="Pendiente">Pendiente</option>
-                        <option value="Cobrado">Cobrado</option>
-                    </select>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase">Cliente</label>
-                    <select id="f-fac-cli" class="w-full border border-slate-300 rounded-xl p-2 text-sm select-clientes"></select>
-                </div>
-                <div>
-                    <label class="text-[10px] font-bold text-slate-500 uppercase">Observaciones / Obra</label>
-                    <input type="text" id="f-fac-obs" placeholder="OBRA: C/ FALGUERA 16" class="w-full border border-slate-300 rounded-xl p-2 text-sm">
-                </div>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                <p class="text-xs font-bold text-slate-700 uppercase">Línea de Servicio / Albarán</p>
-                <input type="text" id="f-fac-lin" placeholder="Ej: CAMIÓN 3 EJES - ALBARÁN Nº: 013754" class="w-full border border-slate-300 bg-white rounded-xl p-2 text-sm">
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-500">CANTIDAD (HORAS)</label>
-                        <input type="number" step="0.5" id="f-fac-can" value="10" oninput="calcFacModal()" class="w-full border border-slate-300 bg-white rounded-xl p-2 text-sm">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-500">PRECIO UNIT. (€)</label>
-                        <input type="number" step="0.01" id="f-fac-pre" value="60" oninput="calcFacModal()" class="w-full border border-slate-300 bg-white rounded-xl p-2 text-sm">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-500">TOTAL C/IVA (21%)</label>
-                        <input type="text" id="f-fac-tot-preview" value="726,00 €" readonly class="w-full border border-slate-300 bg-amber-50 font-bold text-amber-800 rounded-xl p-2 text-sm">
-                    </div>
-                </div>
-            </div>
-            <div class="flex justify-end space-x-2 pt-2">
-                <button onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600">Cancelar</button>
-                <button onclick="addFactura()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-xl text-xs font-bold">Guardar Factura</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Vista Previa Impresión Factura Oficial (Idéntica a tu captura) -->
-    <div id="modal-print-factura" class="modal-backdrop fixed inset-0 bg-slate-900/75 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-3xl w-full p-8 space-y-6 max-h-[95vh] overflow-y-auto shadow-2xl">
-            <div class="flex justify-between items-center border-b pb-4 no-print">
-                <span class="text-xs font-bold text-slate-500 uppercase">Vista Previa Documento Oficial</span>
-                <div class="space-x-2">
-                    <button onclick="window.print()" class="bg-[#111813] text-white px-4 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> Imprimir / Guardar PDF</button>
-                    <button onclick="closeModals()" class="bg-slate-200 text-slate-800 px-3 py-2 rounded-xl text-xs font-bold">Cerrar</button>
-                </div>
-            </div>
-            <div id="print-area" class="text-slate-900 space-y-8 p-4"></div>
-        </div>
-    </div>
+    </main>
 
     <script>
-        // ================= MOTOR DE BASE DE DATOS LOCAL =================
-        const DEFAULT_CONFIG = {
-            nombre: "Transportes y Excavaciones Llabrés Pocoví S.L.",
-            cif: "B16551996",
-            dir: "CALLE BARTOMEU OLIVER DE CAN TUNIS (SON FERRIO), 32 - 07198 PALMA (Baleares) España",
-            tel: "871004580",
-            iban: "ES03 0049 3182 7222 14092101"
-        };
-
-        let db = JSON.parse(localStorage.getItem('llabres_erp_v2')) || {
-            config: DEFAULT_CONFIG,
-            vehiculos: [],
-            clientes: [],
-            obras: [],
-            operarios: [],
-            vacaciones: [],
-            partes: [],
-            albaranes: [],
-            facturas: [],
-            gastos: [],
-            catalogo: []
-        };
-
-        let isBoss = false;
-
-        function saveDB() {
-            localStorage.setItem('llabres_erp_v2', JSON.stringify(db));
-            renderAll();
-        }
-
-        function fmt(n) {
-            return Number(n || 0).toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
-        }
-
-        function switchView(id) {
-            const views = ['resumen','obras','albaranes','facturas','partes','operarios','vehiculos','clientes','gastos','catalogo','viabilidad','ajustes'];
+        function switchView(viewName) {
+            const views = ['resumen', 'obras', 'albaranes', 'facturas', 'partes', 'operarios', 'vehiculos', 'clientes', 'gastos', 'catalogo', 'viabilidad', 'ajustes'];
             views.forEach(v => {
-                document.getElementById('view-' + v).classList.add('hidden');
-                document.getElementById('nav-' + v).className = "w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300";
+                const el = document.getElementById('view-' + v);
+                const nav = document.getElementById('nav-' + v);
+                if (el) el.classList.add('hidden');
+                if (nav) {
+                    nav.classList.remove('bg-[#FACC15]/15', 'text-[#FACC15]', 'font-semibold');
+                    nav.classList.add('hover:bg-slate-800', 'hover:text-white', 'text-slate-300');
+                }
             });
-            document.getElementById('view-' + id).classList.remove('hidden');
-            document.getElementById('nav-' + id).className = "w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-amber-400/15 text-amber-400 font-semibold transition";
+            const targetEl = document.getElementById('view-' + viewName);
+            const targetNav = document.getElementById('nav-' + viewName);
+            if (targetEl) targetEl.classList.remove('hidden');
+            if (targetNav) {
+                targetNav.classList.remove('hover:bg-slate-800', 'hover:text-white', 'text-slate-300');
+                targetNav.classList.add('bg-[#FACC15]/15', 'text-[#FACC15]', 'font-semibold');
+            }
         }
-
-        function openModal(id) {
-            if(isBoss) return;
-            populateSelects();
-            document.getElementById(id).classList.remove('hidden');
-            document.getElementById(id).classList.add('flex');
-        }
-
-        function closeModals() {
-            document.querySelectorAll('.modal-backdrop').forEach(m => {
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            });
-        }
-
+        let currentRole = 'admin';
         function toggleRole() {
-            isBoss = !isBoss;
-            const badge = document.getElementById('role-badge');
-            const rtext = document.getElementById('role-text');
-            const banner = document.getElementById('boss-banner');
-            document.querySelectorAll('.admin-only').forEach(el => {
-                el.style.display = isBoss ? 'none' : '';
-            });
-            if(isBoss) {
-                badge.innerText = 'Jefe';
-                rtext.innerText = 'Modo Supervisor (Lectura)';
-                banner.classList.remove('hidden');
-            } else {
-                badge.innerText = 'Admin';
-                rtext.innerText = 'Modo Administrador';
-                banner.classList.add('hidden');
-            }
-            renderAll();
+            currentRole = currentRole === 'admin' ? 'operario' : 'admin';
+            document.getElementById('role-badge').innerText = currentRole === 'admin' ? 'Admin' : 'Operario';
+            document.getElementById('role-text').innerText = currentRole === 'admin' ? 'Modo Administrador' : 'Modo Operario / Conductor';
         }
-
-        function populateSelects() {
-            const cliOpts = db.clientes.length ? db.clientes.map(c => `<option value="${c.nombre}">${c.nombre}</option>`).join('') : '<option value="Cliente General">Cliente General (Añade clientes primero)</option>';
-            document.querySelectorAll('.select-clientes').forEach(s => s.innerHTML = cliOpts);
-
-            const opeOpts = db.operarios.length ? db.operarios.map(o => `<option value="${o.nombre}">${o.nombre}</option>`).join('') : '<option value="Operario General">Operario General</option>';
-            document.querySelectorAll('.select-operarios').forEach(s => s.innerHTML = opeOpts);
-
-            const vehOpts = db.vehiculos.length ? db.vehiculos.map(v => `<option value="${v.matricula} - ${v.modelo}">${v.matricula} - ${v.modelo}</option>`).join('') : '<option value="Vehículo General">Vehículo General</option>';
-            document.querySelectorAll('.select-vehiculos').forEach(s => s.innerHTML = vehOpts);
-
-            const obrOpts = db.obras.length ? db.obras.map(o => `<option value="${o.nombre}">${o.nombre}</option>`).join('') : '<option value="Obra General">Obra General</option>';
-            document.querySelectorAll('.select-obras').forEach(s => s.innerHTML = obrOpts);
-        }
-
-        // ================= ACCIONES CRUD =================
-        function addVehiculo() {
-            const matricula = document.getElementById('f-veh-mat').value.trim();
-            const modelo = document.getElementById('f-veh-mod').value.trim();
-            const tipo = document.getElementById('f-veh-tipo').value;
-            if(!matricula || !modelo) return alert('Rellena matrícula y modelo');
-            db.vehiculos.push({matricula, modelo, tipo});
-            saveDB(); closeModals();
-        }
-
-        function addCliente() {
-            const nombre = document.getElementById('f-cli-nom').value.trim();
-            if(!nombre) return alert('Indica el nombre del cliente');
-            db.clientes.push({
-                nombre,
-                cif: document.getElementById('f-cli-cif').value.trim(),
-                dir: document.getElementById('f-cli-dir').value.trim(),
-                tel: document.getElementById('f-cli-tel').value.trim(),
-                plazo: document.getElementById('f-cli-plazo').value
-            });
-            saveDB(); closeModals();
-        }
-
-        function addObra() {
-            const nombre = document.getElementById('f-obr-nom').value.trim();
-            if(!nombre) return alert('Indica el nombre de la obra');
-            db.obras.push({
-                nombre,
-                cliente: document.getElementById('f-obr-cli').value,
-                estado: document.getElementById('f-obr-est').value
-            });
-            saveDB(); closeModals();
-        }
-
-        function addOperario() {
-            const nombre = document.getElementById('f-ope-nom').value.trim();
-            if(!nombre) return alert('Indica el nombre del operario');
-            db.operarios.push({
-                nombre,
-                categoria: document.getElementById('f-ope-cat').value.trim(),
-                coste: parseFloat(document.getElementById('f-ope-cos').value) || 0
-            });
-            saveDB(); closeModals();
-        }
-
-        function addVacacion() {
-            db.vacaciones.push({
-                operario: document.getElementById('f-vac-ope').value,
-                inicio: document.getElementById('f-vac-ini').value,
-                fin: document.getElementById('f-vac-fin').value,
-                dias: document.getElementById('f-vac-dias').value
-            });
-            saveDB(); closeModals();
-        }
-
-        function addParte() {
-            db.partes.push({
-                fecha: document.getElementById('f-par-fec').value,
-                operario: document.getElementById('f-par-ope').value,
-                vehiculo: document.getElementById('f-par-veh').value,
-                obra: document.getElementById('f-par-obr').value,
-                horas: parseFloat(document.getElementById('f-par-hor').value) || 0
-            });
-            saveDB(); closeModals();
-        }
-
-        function addAlbaran() {
-            const cant = parseFloat(document.getElementById('f-alb-can').value) || 0;
-            const precio = parseFloat(document.getElementById('f-alb-pre').value) || 0;
-            db.albaranes.push({
-                num: document.getElementById('f-alb-num').value,
-                fecha: document.getElementById('f-alb-fec').value,
-                cliente: document.getElementById('f-alb-cli').value,
-                concepto: document.getElementById('f-alb-con').value,
-                cant, precio, base: cant * precio
-            });
-            saveDB(); closeModals();
-        }
-
-        function addGasto() {
-            const base = parseFloat(document.getElementById('f-gas-bas').value) || 0;
-            const ivaPct = parseFloat(document.getElementById('f-gas-iva').value) || 0;
-            const iva = base * (ivaPct / 100);
-            db.gastos.push({
-                proveedor: document.getElementById('f-gas-pro').value,
-                categoria: document.getElementById('f-gas-cat').value,
-                base, iva, total: base + iva
-            });
-            saveDB(); closeModals();
-        }
-
-        function addCatalogo() {
-            db.catalogo.push({
-                nombre: document.getElementById('f-cat-nom').value,
-                precio: parseFloat(document.getElementById('f-cat-pre').value) || 0
-            });
-            saveDB(); closeModals();
-        }
-
-        function calcFacModal() {
-            const c = parseFloat(document.getElementById('f-fac-can').value) || 0;
-            const p = parseFloat(document.getElementById('f-fac-pre').value) || 0;
-            document.getElementById('f-fac-tot-preview').value = fmt(c * p * 1.21);
-        }
-
-        function addFactura() {
-            const cant = parseFloat(document.getElementById('f-fac-can').value) || 0;
-            const precio = parseFloat(document.getElementById('f-fac-pre').value) || 0;
-            const base = cant * precio;
-            const iva = base * 0.21;
-            db.facturas.push({
-                num: document.getElementById('f-fac-num').value || '188-26',
-                fecha: document.getElementById('f-fac-fec').value || '2026-12-03',
-                cliente: document.getElementById('f-fac-cli').value,
-                obs: document.getElementById('f-fac-obs').value,
-                linea: document.getElementById('f-fac-lin').value,
-                cant, precio, base, iva, total: base + iva,
-                estado: document.getElementById('f-fac-est').value
-            });
-            saveDB(); closeModals();
-        }
-
-        function deleteItem(collection, idx) {
-            if(isBoss) return;
-            db[collection].splice(idx, 1);
-            saveDB();
-        }
-
-        function toggleFacturaEstado(idx) {
-            if(isBoss) return;
-            db.facturas[idx].estado = db.facturas[idx].estado === 'Cobrado' ? 'Pendiente' : 'Cobrado';
-            saveDB();
-        }
-
-        function printFactura(idx) {
-            const f = db.facturas[idx];
-            const cliObj = db.clientes.find(c => c.nombre === f.cliente) || {cif: '', dir: '', tel: ''};
-            const area = document.getElementById('print-area');
-            area.innerHTML = `
-                <div class="flex justify-between items-start">
-                    <div>
-                        <div class="inline-block border-2 border-amber-400 bg-[#111813] text-amber-400 px-4 py-2 rounded-xl font-bold text-lg mb-3">
-                            PL · Llabrés Pocoví S.L.
-                        </div>
-                        <p class="font-bold text-sm">${db.config.nombre}</p>
-                        <p class="text-xs text-slate-600">${db.config.cif}</p>
-                        <p class="text-xs text-slate-600 max-w-xs">${db.config.dir}</p>
-                    </div>
-                    <div class="w-80">
-                        <h2 class="text-2xl font-bold text-right mb-2">FACTURA</h2>
-                        <div class="border-t-2 border-b-2 border-amber-400 py-1.5 flex justify-between text-xs font-bold mb-4">
-                            <span>Fecha: ${f.fecha}</span>
-                            <span>Número de factura: ${f.num}</span>
-                        </div>
-                        <div class="border border-slate-400 p-3 text-xs space-y-1">
-                            <p class="font-bold border-b border-amber-400 pb-1">CLIENTE</p>
-                            <p class="font-bold pt-1">${f.cliente}</p>
-                            <p>${cliObj.cif}</p>
-                            <p>${cliObj.dir}</p>
-                            <p>${cliObj.tel}</p>
-                        </div>
-                    </div>
-                </div>
-
-                <table class="w-full text-left border-collapse text-xs mt-8">
-                    <thead>
-                        <tr class="bg-amber-300 text-slate-950 font-bold">
-                            <th class="p-2">Cant.</th>
-                            <th class="p-2">Línea / Concepto</th>
-                            <th class="p-2 text-right">Precio</th>
-                            <th class="p-2 text-right">Impuesto</th>
-                            <th class="p-2 text-right">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody class="border-b border-slate-300">
-                        <tr>
-                            <td class="p-3">${f.cant.toFixed(2)} Horas</td>
-                            <td class="p-3 font-semibold">${f.linea}</td>
-                            <td class="p-3 text-right">${fmt(f.precio)}</td>
-                            <td class="p-3 text-right">21,00%</td>
-                            <td class="p-3 text-right font-bold">${fmt(f.base)}</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="flex justify-between items-start pt-6 text-xs">
-                    <div>
-                        <p class="font-bold text-sm mb-1">Observaciones</p>
-                        <p class="text-slate-600">${f.obs || '-'}</p>
-                    </div>
-                    <div class="w-64 space-y-1 text-right">
-                        <div class="flex justify-between"><span>Base Imponible IVA 21,00%</span><span>${fmt(f.base)}</span></div>
-                        <div class="flex justify-between"><span>Cuota IVA 21,00%</span><span>${fmt(f.iva)}</span></div>
-                        <div class="flex justify-between text-base font-bold pt-2 border-t border-slate-300"><span>Total (Euro)</span><span>${fmt(f.total)}</span></div>
-                    </div>
-                </div>
-
-                <div class="pt-6">
-                    <p class="font-bold text-xs mb-1">Vencimientos</p>
-                    <table class="w-full text-left text-xs">
-                        <thead><tr class="bg-amber-300 font-bold"><th class="p-2">Fecha</th><th class="p-2">Importe</th><th class="p-2">Forma de pago</th></tr></thead>
-                        <tbody><tr><td class="p-2">${f.fecha}</td><td class="p-2 font-bold">${fmt(f.total)}</td><td class="p-2">Transferencia IBAN: ${db.config.iban}</td></tr></tbody>
-                    </table>
-                </div>
-                <div class="text-center text-[10px] text-slate-500 pt-12 border-t border-slate-200">
-                    ${db.config.tel} · administracion@llabrespocovi.com
-                </div>
-            `;
-            openModal('modal-print-factura');
-        }
-
-        // ================= RENDERIZADO DE PANTALLAS =================
-        function emptyBox(icon, title, desc, btnText, modalId) {
-            return `
-                <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-xs min-h-[380px] flex flex-col items-center justify-center">
-                    <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center text-2xl mb-4"><i class="fa-solid ${icon}"></i></div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-1">${title}</h3>
-                    <p class="text-sm text-slate-500 mb-6 max-w-sm">${desc}</p>
-                    ${!isBoss ? `<button onclick="openModal('${modalId}')" class="bg-[#111813] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">+ ${btnText}</button>` : ''}
-                </div>`;
-        }
-
-        function renderAll() {
-            // Config inputs
-            document.getElementById('cfg-nombre').value = db.config.nombre;
-            document.getElementById('cfg-cif').value = db.config.cif;
-            document.getElementById('cfg-dir').value = db.config.dir;
-            document.getElementById('cfg-tel').value = db.config.tel;
-            document.getElementById('cfg-iban').value = db.config.iban;
-
-            // Stats resumen
-            document.getElementById('stat-obras').innerText = db.obras.length;
-            document.getElementById('stat-vehiculos').innerText = db.vehiculos.length;
-            document.getElementById('stat-operarios').innerText = db.operarios.length;
-            document.getElementById('stat-clientes').innerText = db.clientes.length;
-
-            // KPIs
-            const vBase = db.facturas.reduce((a,b) => a + b.base, 0);
-            const vIva = db.facturas.reduce((a,b) => a + b.iva, 0);
-            const vTot = db.facturas.reduce((a,b) => a + b.total, 0);
-            const vPend = db.facturas.filter(f => f.estado === 'Pendiente').reduce((a,b) => a + b.total, 0);
-
-            const gBase = db.gastos.reduce((a,b) => a + b.base, 0);
-            const gIva = db.gastos.reduce((a,b) => a + b.iva, 0);
-            const gTot = db.gastos.reduce((a,b) => a + b.total, 0);
-
-            document.getElementById('kpi-ventas').innerText = fmt(vTot);
-            document.getElementById('kpi-ventas-base').innerText = `Base: ${fmt(vBase)} | IVA: ${fmt(vIva)}`;
-            document.getElementById('kpi-gastos').innerText = fmt(gTot);
-            document.getElementById('kpi-gastos-base').innerText = `Base: ${fmt(gBase)} | IVA: ${fmt(gIva)}`;
-            document.getElementById('kpi-pendiente').innerText = fmt(vPend);
-            document.getElementById('kpi-iva-liquidar').innerText = `IVA a liquidar: ${fmt(vIva - gIva)}`;
-            document.getElementById('kpi-resultado').innerText = fmt(vBase - gBase);
-
-            // Desglose Gastos
-            const cats = ['Gasoil', 'Nóminas', 'Maquinaria / Vehículos', 'Impuestos / Seguros', 'Otros'];
-            let bdHtml = '';
-            cats.forEach(c => {
-                const sum = db.gastos.filter(g => g.categoria === c).reduce((a,b) => a + b.base, 0);
-                const pct = gBase > 0 ? Math.round((sum / gBase) * 100) : 0;
-                bdHtml += `
-                    <div>
-                        <div class="flex justify-between text-xs mb-1"><span class="font-semibold">${c}</span><span class="font-bold">${fmt(sum)} (${pct}%)</span></div>
-                        <div class="w-full bg-slate-100 h-2 rounded-full"><div class="bg-amber-400 h-2 rounded-full" style="width:${pct}%"></div></div>
-                    </div>`;
-            });
-            document.getElementById('gastos-breakdown').innerHTML = bdHtml;
-
-            // Vehículos
-            document.getElementById('list-vehiculos').innerHTML = db.vehiculos.length === 0
-                ? emptyBox('fa-truck', 'Todavía no hay vehículos', 'Añade la matrícula y el modelo para asignarlos en los partes.', 'Nuevo vehículo', 'modal-vehiculo')
-                : `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${db.vehiculos.map((v,i) => `
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex justify-between items-center">
-                        <div><span class="text-[10px] bg-amber-400/20 text-amber-800 font-bold px-2 py-0.5 rounded">${v.tipo}</span><h4 class="font-bold text-slate-900 mt-1">${v.matricula}</h4><p class="text-xs text-slate-500">${v.modelo}</p></div>
-                        ${!isBoss ? `<button onclick="deleteItem('vehiculos',${i})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>` : ''}
-                    </div>`).join('')}</div>`;
-
-            // Clientes
-            document.getElementById('list-clientes').innerHTML = db.clientes.length === 0
-                ? emptyBox('fa-building', 'Todavía no hay clientes', 'Da de alta tus empresas y constructoras para emitir facturas.', 'Nuevo cliente', 'modal-cliente')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Cliente</th><th class="p-4">CIF</th><th class="p-4">Dirección</th><th class="p-4">Plazo</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.clientes.map((c,i) => `<tr><td class="p-4 font-bold">${c.nombre}</td><td class="p-4">${c.cif}</td><td class="p-4 text-xs">${c.dir}</td><td class="p-4"><span class="bg-slate-100 px-2 py-1 rounded text-xs">${c.plazo}</span></td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('clientes',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Obras
-            document.getElementById('list-obras').innerHTML = db.obras.length === 0
-                ? emptyBox('fa-hard-hat', 'No hay obras registradas', 'Crea tus obras en curso para imputar horas y albaranes.', 'Nueva obra', 'modal-obra')
-                : `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${db.obras.map((o,i) => `<div class="bg-white p-5 rounded-2xl border border-slate-200 flex justify-between"><div><span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">${o.estado}</span><h4 class="font-bold mt-1">${o.nombre}</h4><p class="text-xs text-slate-500">${o.cliente}</p></div>${!isBoss ? `<button onclick="deleteItem('obras',${i})" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>` : ''}</div>`).join('')}</div>`;
-
-            // Operarios & Vacaciones
-            document.getElementById('list-operarios').innerHTML = db.operarios.length === 0
-                ? emptyBox('fa-users', 'Sin operarios en plantilla', 'Añade conductores y maquinistas para partes y vacaciones.', 'Nuevo operario', 'modal-operario')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Operario</th><th class="p-4">Categoría</th><th class="p-4 text-right">Coste Mensual</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.operarios.map((o,i) => `<tr><td class="p-4 font-bold">${o.nombre}</td><td class="p-4">${o.categoria}</td><td class="p-4 text-right font-semibold">${fmt(o.coste)}</td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('operarios',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            document.getElementById('list-vacaciones').innerHTML = db.vacaciones.length === 0
-                ? `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500">No hay periodos de vacaciones asignados todavía.</div>`
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Operario</th><th class="p-4">Desde</th><th class="p-4">Hasta</th><th class="p-4">Días</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.vacaciones.map((v,i) => `<tr><td class="p-4 font-bold">${v.operario}</td><td class="p-4">${v.inicio}</td><td class="p-4">${v.fin}</td><td class="p-4 font-semibold">${v.dias} días</td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('vacaciones',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Partes de horas
-            document.getElementById('list-partes').innerHTML = db.partes.length === 0
-                ? emptyBox('fa-clock', 'Sin partes de horas', 'Registra las horas diarias de cada operario y camión.', 'Nuevo parte', 'modal-parte')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Fecha</th><th class="p-4">Operario</th><th class="p-4">Vehículo</th><th class="p-4">Obra</th><th class="p-4 text-right">Horas</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.partes.map((p,i) => `<tr><td class="p-4">${p.fecha}</td><td class="p-4 font-bold">${p.operario}</td><td class="p-4 text-xs">${p.vehiculo}</td><td class="p-4">${p.obra}</td><td class="p-4 text-right font-bold">${p.horas} h</td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('partes',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Albaranes
-            document.getElementById('list-albaranes').innerHTML = db.albaranes.length === 0
-                ? emptyBox('fa-truck-fast', 'Sin albaranes registrados', 'Crea albaranes de servicio antes de emitir la factura.', 'Nuevo albarán', 'modal-albaran')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Nº Albarán</th><th class="p-4">Fecha</th><th class="p-4">Cliente</th><th class="p-4">Concepto</th><th class="p-4 text-right">Importe Base</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.albaranes.map((a,i) => `<tr><td class="p-4 font-bold">${a.num}</td><td class="p-4">${a.fecha}</td><td class="p-4">${a.cliente}</td><td class="p-4">${a.concepto} (${a.cant}h)</td><td class="p-4 text-right font-bold">${fmt(a.base)}</td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('albaranes',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Facturas
-            document.getElementById('list-facturas').innerHTML = db.facturas.length === 0
-                ? emptyBox('fa-file-invoice-dollar', 'Todavía no hay facturas emitidas', 'Emite tu primera factura oficial con IVA 21% e impresión en PDF.', 'Emitir factura', 'modal-factura')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Nº</th><th class="p-4">Fecha</th><th class="p-4">Cliente</th><th class="p-4">Concepto</th><th class="p-4 text-right">Total c/IVA</th><th class="p-4 text-center">Estado</th><th class="p-4 text-right">Acciones</th></tr></thead><tbody class="divide-y">${db.facturas.map((f,i) => `<tr><td class="p-4 font-bold">${f.num}</td><td class="p-4 text-xs">${f.fecha}</td><td class="p-4 font-semibold">${f.cliente}</td><td class="p-4 text-xs text-slate-500">${f.linea}</td><td class="p-4 text-right font-bold">${fmt(f.total)}</td><td class="p-4 text-center"><button onclick="toggleFacturaEstado(${i})" class="px-2.5 py-1 rounded-full text-xs font-bold ${f.estado==='Cobrado'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'}">${f.estado}</button></td><td class="p-4 text-right space-x-2"><button onclick="printFactura(${i})" class="text-slate-700 hover:text-amber-600" title="Ver / Imprimir PDF"><i class="fa-solid fa-print"></i></button>${!isBoss ? `<button onclick="deleteItem('facturas',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Gastos
-            document.getElementById('list-gastos').innerHTML = db.gastos.length === 0
-                ? emptyBox('fa-receipt', 'Sin gastos registrados', 'Registra gasoil, nóminas, seguros e impuestos.', 'Registrar gasto', 'modal-gasto')
-                : `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b"><tr><th class="p-4">Proveedor</th><th class="p-4">Categoría</th><th class="p-4 text-right">Base</th><th class="p-4 text-right">Total</th><th class="p-4"></th></tr></thead><tbody class="divide-y">${db.gastos.map((g,i) => `<tr><td class="p-4 font-bold">${g.proveedor}</td><td class="p-4"><span class="bg-slate-100 px-2 py-1 rounded text-xs">${g.categoria}</span></td><td class="p-4 text-right">${fmt(g.base)}</td><td class="p-4 text-right font-bold text-rose-600">${fmt(g.total)}</td><td class="p-4 text-right">${!isBoss ? `<button onclick="deleteItem('gastos',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-
-            // Catálogo
-            document.getElementById('list-catalogo').innerHTML = db.catalogo.length === 0
-                ? emptyBox('fa-cubes', 'Catálogo vacío', 'Guarda tus tarifas habituales por hora de camión o máquina.', 'Nuevo concepto', 'modal-catalogo')
-                : `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${db.catalogo.map((c,i) => `<div class="bg-white p-5 rounded-2xl border border-slate-200 flex justify-between items-center"><div><h4 class="font-bold">${c.nombre}</h4><p class="text-sm font-bold text-amber-600 mt-1">${fmt(c.precio)} / hora</p></div>${!isBoss ? `<button onclick="deleteItem('catalogo',${i})" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}</div>`).join('')}</div>`;
-
-            // Viabilidad
-            const margen = vBase > 0 ? (((vBase - gBase) / vBase) * 100).toFixed(1) : '0.0';
-            document.getElementById('viabilidad-cards').innerHTML = `
-                <div class="bg-white p-6 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-400 uppercase">Margen Operativo</p><p class="text-3xl font-bold text-slate-900 mt-2">${margen}%</p></div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-400 uppercase">Horas Totales Partes</p><p class="text-3xl font-bold text-amber-600 mt-2">${db.partes.reduce((a,b)=>a+b.horas,0)} h</p></div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200"><p class="text-xs font-bold text-slate-400 uppercase">Coste Salarial Mensual</p><p class="text-3xl font-bold text-blue-600 mt-2">${fmt(db.operarios.reduce((a,b)=>a+b.coste,0))}</p></div>
-            `;
-        }
-
-        // ================= BACKUP Y CONFIG =================
-        function saveConfig() {
-            db.config = {
-                nombre: document.getElementById('cfg-nombre').value,
-                cif: document.getElementById('cfg-cif').value,
-                dir: document.getElementById('cfg-dir').value,
-                tel: document.getElementById('cfg-tel').value,
-                iban: document.getElementById('cfg-iban').value
-            };
-            saveDB(); alert('Datos fiscales guardados correctamente.');
-        }
-
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'Copia_Seguridad_Llabres_Pocovi.json';
-            a.click();
-        }
-
-        function importBackup(e) {
-            const file = e.target.files[0];
-            if(!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                db = JSON.parse(ev.target.result);
-                saveDB();
-                alert('Copia de seguridad restaurada con éxito.');
-            };
-            reader.readAsText(file);
-        }
-
-        function resetAllData() {
-            if(confirm('¿Seguro que quieres borrar todos los datos para empezar completamente de cero?')) {
-                db = { config: DEFAULT_CONFIG, vehiculos: [], clientes: [], obras: [], operarios: [], vacaciones: [], partes: [], albaranes: [], facturas: [], gastos: [], catalogo: [] };
-                saveDB();
-            }
-        }
-
-        function cargarDatosDemo() {
-            db.clientes = [{nombre: 'EXCAVACIONS COLOMETA', cif: 'B57535478', dir: 'CL VEJET 36, 07260 PORRERAS (BALEARES)', tel: '636539003', plazo: '30 días'}];
-            db.vehiculos = [{matricula: 'IB-4521-X', modelo: 'CAMIÓN 3 EJES', tipo: 'Camión / Bañera'}, {matricula: 'MAQ-01', modelo: 'RETROEXCAVADORA GIRATORIA', tipo: 'Retroexcavadora / Pala'}];
-            db.operarios = [{nombre: 'Joan Llabrés', categoria: 'Maquinista', coste: 2450}];
-            db.obras = [{nombre: 'C/ FALGUERA 16', cliente: 'EXCAVACIONS COLOMETA', estado: 'En curso'}];
-            db.facturas = [{num: '187-26', fecha: '2026-12-01', cliente: 'EXCAVACIONS COLOMETA', obs: 'OBRA: C/FALGUERA 16', linea: 'CAMIÓN 3 EJES - 03/11/2026 ALBARAN Nº:013754', cant: 10, precio: 60, base: 600, iva: 126, total: 726, estado: 'Cobrado'}];
-            db.gastos = [{proveedor: 'Gasoil Flota', categoria: 'Gasoil', base: 250, iva: 52.5, total: 302.5}];
-            saveDB();
-        }
-
-        renderAll();
     </script>
 </body>
 </html>
