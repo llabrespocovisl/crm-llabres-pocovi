@@ -52,7 +52,6 @@
                 <button type="submit" class="w-full bg-[#FACC15] text-slate-950 font-bold py-2.5 rounded-lg hover:bg-amber-400 transition text-sm shadow-md">
                     Entrar a mi Panel
                 </button>
-                <p class="text-[10px] text-slate-400 text-center mt-3">Clave Operarios: <span class="text-[#FACC15] font-semibold">1234</span> | Noelia: <span class="text-[#FACC15] font-semibold">admin</span> | Jefe: <span class="text-[#FACC15] font-semibold">ver</span></p>
             </form>
         </div>
     </div>
@@ -153,22 +152,22 @@
     </main>
 
     <script>
-        // Definición de perfiles y contraseñas
+        // Base de datos privada de usuarios y contraseñas
         const usersData = {
-            noelia: { name: 'Noelia', role: 'Administración (Total)', type: 'admin', pass: 'admin' },
-            jefe: { name: 'Gerencia / Jefe', role: 'Consulta (Solo Lectura)', type: 'jefe', pass: 'ver' },
-            antonio_ramis: { name: 'Antonio Ramis Nadal', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            pedro_cantero: { name: 'Pedro Cantero Medina', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            jean_gbayoro: { name: 'Jean Gbayoro', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            joan_didad: { name: 'Joan Didad Orell M.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            junior: { name: 'Junior', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            marcell: { name: 'Marcell', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            marck: { name: 'Marck', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            bartolome: { name: 'Bartolomé Diego P.G.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            antonio_coll: { name: 'Antonio Coll Regis', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            juan_david: { name: 'Juan David León Z.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            francisco_torrens: { name: 'Francisco Torrens S.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
-            carlos_olivares: { name: 'Carlos Olivares', role: 'Operario / Conductor', type: 'operario', pass: '1234' }
+            noelia: { name: 'Noelia', role: 'Administración (Total)', type: 'admin', pass: 'Llabres2026*' },
+            jefe: { name: 'Gerencia / Jefe', role: 'Consulta (Solo Lectura)', type: 'jefe', pass: 'PocoviGerencia#' },
+            antonio_ramis: { name: 'Antonio Ramis Nadal', role: 'Operario / Conductor', type: 'operario', pass: 'Ramis71!' },
+            pedro_cantero: { name: 'Pedro Cantero Medina', role: 'Operario / Conductor', type: 'operario', pass: 'Cantero82@' },
+            jean_gbayoro: { name: 'Jean Gbayoro', role: 'Operario / Conductor', type: 'operario', pass: 'Jean34$' },
+            joan_didad: { name: 'Joan Didad Orell M.', role: 'Operario / Conductor', type: 'operario', pass: 'Joan99%' },
+            junior: { name: 'Junior', role: 'Operario / Conductor', type: 'operario', pass: 'Junior55&' },
+            marcell: { name: 'Marcell', role: 'Operario / Conductor', type: 'operario', pass: 'Marcell12*' },
+            marck: { name: 'Marck', role: 'Operario / Conductor', type: 'operario', pass: 'Marck88#' },
+            bartolome: { name: 'Bartolomé Diego P.G.', role: 'Operario / Conductor', type: 'operario', pass: 'Bartolome43!' },
+            antonio_coll: { name: 'Antonio Coll Regis', role: 'Operario / Conductor', type: 'operario', pass: 'Coll66@' },
+            juan_david: { name: 'Juan David León Z.', role: 'Operario / Conductor', type: 'operario', pass: 'JuanDavid77$' },
+            francisco_torrens: { name: 'Francisco Torrens S.', role: 'Operario / Conductor', type: 'operario', pass: 'Torrens21%' },
+            carlos_olivares: { name: 'Carlos Olivares', role: 'Operario / Conductor', type: 'operario', pass: 'Carlos50&' }
         };
 
         function handleLogin(e) {
@@ -181,7 +180,7 @@
                 document.getElementById('login-screen').style.display = 'none';
                 initSession(userKey, userData);
             } else {
-                alert('Contraseña incorrecta. (La contraseña por defecto para operarios es 1234)');
+                alert('Contraseña incorrecta. Comprueba la clave asignada a este usuario.');
             }
         }
 
