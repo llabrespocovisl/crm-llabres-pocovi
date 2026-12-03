@@ -6,6 +6,8 @@
     <title>Transportes y Excavaciones Llabrés Pocoví S.L. - ERP Integral</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería jsPDF para descarga real de PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -135,7 +137,7 @@
                         <h3 class="text-2xl font-bold text-slate-900 mt-1">Facturas Emitidas</h3>
                         <p class="text-xs text-slate-500 mt-1">Listado oficial con el histórico de facturas y opciones de gestión.</p>
                     </div>
-                    <button onclick="switchView('crear-factura')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
+                    <button onclick="openFacturaModal()" class="bg-[#0F1410] text-[#FACC15] px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow">
                         <i class="fa-solid fa-plus mr-1.5"></i> Crear Factura
                     </button>
                 </div>
@@ -159,7 +161,7 @@
                                     <th class="p-3.5 font-bold text-center">Estado</th>
                                     <th class="p-3.5 font-bold text-right">Base (€)</th>
                                     <th class="p-3.5 font-bold text-right">Total (€)</th>
-                                    <th class="p-3.5 font-bold text-center">Opciones PDF</th>
+                                    <th class="p-3.5 font-bold text-center">Acciones y PDF</th>
                                 </tr>
                             </thead>
                             <tbody id="facturas-tbody" class="divide-y divide-slate-200 font-medium text-slate-700 bg-white">
@@ -167,122 +169,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-            </div>
-
-            <!-- Vista Crear Factura -->
-            <div id="view-crear-factura" class="hidden space-y-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">NUEVA EMISIÓN</span>
-                        <h3 class="text-2xl font-bold text-slate-900 mt-1">Crear Factura Legal</h3>
-                        <p class="text-xs text-slate-500 mt-1">Emisión de facturas con serie -26 y sincronización con base de datos de clientes.</p>
-                    </div>
-                    <button onclick="switchView('facturas')" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition text-xs">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> Volver al Listado
-                    </button>
-                </div>
-
-                <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-6">
-                    <form onsubmit="saveFactura(event)" class="space-y-6 text-xs">
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                            <div class="md:col-span-2">
-                                <label class="block font-semibold text-slate-700 mb-1">Cliente *</label>
-                                <div class="relative">
-                                    <input type="text" id="fact-cliente" placeholder="Escribe las 4 primeras letras del cliente..." oninput="filtrarClientes(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium focus:outline-none focus:border-amber-500" required autocomplete="off">
-                                    <div id="clientes-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto hidden z-20"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Nº Factura *</label>
-                                <input type="text" id="fact-num" value="189" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium" required>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Serie *</label>
-                                <select id="fact-serie" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium">
-                                    <option value="-26">-26 (Año 2026)</option>
-                                    <option value="-25">-25 (Año 2025)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Fecha *</label>
-                                <input type="date" id="fact-fecha" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium" required>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Fecha Vencimiento *</label>
-                                <input type="date" id="fact-venc" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium" required>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Forma de Pago *</label>
-                                <select id="fact-pago" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium">
-                                    <option value="Transferencia IB">Transferencia Bancaria</option>
-                                    <option value="Efectivo">Efectivo</option>
-                                    <option value="Pagaré">Pagaré</option>
-                                    <option value="Recibo Bancario">Recibo Bancario</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 pt-4">
-                            <h4 class="font-bold text-slate-800 mb-3">Detalles de la Factura</h4>
-                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                                <div class="grid grid-cols-12 gap-2 text-[10px] font-bold text-slate-500 uppercase">
-                                    <div class="col-span-6">Descripción (Obra / Servicio)</div>
-                                    <div class="col-span-2">Cantidad</div>
-                                    <div class="col-span-2">Precio (€)</div>
-                                    <div class="col-span-2">Importe (€)</div>
-                                </div>
-                                <div class="grid grid-cols-12 gap-2 items-center">
-                                    <input type="text" id="linea-desc" placeholder="Ej: OBRA: C/FALGUERA 16" class="col-span-6 bg-white border border-slate-300 rounded p-2" required oninput="calcularTotalFactura()">
-                                    <input type="number" step="0.01" id="linea-cant" value="1" class="col-span-2 bg-white border border-slate-300 rounded p-2 text-center" required oninput="calcularTotalFactura()">
-                                    <input type="number" step="0.01" id="linea-precio" placeholder="0.00" class="col-span-2 bg-white border border-slate-300 rounded p-2 text-right" required oninput="calcularTotalFactura()">
-                                    <input type="text" id="linea-total" value="0,00 €" class="col-span-2 bg-slate-100 border border-slate-300 rounded p-2 text-right font-bold" disabled>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900 text-white p-4 rounded-xl">
-                            <div>
-                                <span class="text-[10px] text-slate-400 block uppercase">Base Imponible</span>
-                                <span id="res-base" class="text-lg font-bold">0,00 €</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] text-slate-400 block uppercase">IVA (21%)</span>
-                                <span id="res-iva" class="text-lg font-bold">0,00 €</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] text-slate-400 block uppercase">Retención IRPF</span>
-                                <span id="res-irpf" class="text-lg font-bold">0,00 €</span>
-                            </div>
-                            <div>
-                                <span class="text-[10px] text-[#FACC15] block uppercase font-bold">Total Factura</span>
-                                <span id="res-total" class="text-xl font-extrabold text-[#FACC15]">0,00 €</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Estado de la Factura</label>
-                                <select id="fact-estado" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium">
-                                    <option value="Vencida">VENCIDA / PENDIENTE</option>
-                                    <option value="Cobrada">COBRADA</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Observaciones / Notas Internas</label>
-                                <input type="text" id="fact-obs" placeholder="Notas de carácter interno..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 font-medium">
-                            </div>
-                        </div>
-
-                        <div class="flex justify-end pt-4">
-                            <button type="submit" class="bg-[#0F1410] text-[#FACC15] px-6 py-3 rounded-lg font-bold text-xs hover:bg-slate-900 transition shadow-lg">
-                                <i class="fa-solid fa-floppy-disk mr-2"></i> Guardar y Generar Factura Legal
-                            </button>
-                        </div>
-                    </form>
                 </div>
             </div>
 
@@ -414,22 +300,63 @@
         </div>
     </main>
 
-    <!-- Modal Visualizador / Generador de Factura PDF -->
-    <div id="pdf-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+    <!-- Modal Crear / Editar Factura -->
+    <div id="factura-modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
-                <h3 class="font-bold text-sm uppercase tracking-wider"><i class="fa-solid fa-file-pdf text-[#FACC15] mr-2"></i> Factura Oficial en PDF</h3>
-                <button onclick="closePdfModal()" class="text-slate-400 hover:text-white text-lg font-bold"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="font-bold text-sm uppercase tracking-wider" id="factura-modal-title"><i class="fa-solid fa-file-invoice-dollar text-[#FACC15] mr-2"></i> Crear Factura Legal</h3>
+                <button onclick="closeFacturaModal()" class="text-slate-400 hover:text-white text-lg font-bold"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="pdf-preview-content" class="p-8 overflow-y-auto bg-slate-100 flex-1 space-y-6 text-xs">
-                <!-- Contenido generado dinámicamente de la factura -->
-            </div>
-            <div class="bg-white border-t border-slate-200 px-6 py-4 flex justify-between items-center">
-                <button onclick="closePdfModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition text-xs">Cerrar</button>
-                <div class="space-x-2">
-                    <button onclick="window.print()" class="px-4 py-2 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition text-xs"><i class="fa-solid fa-print mr-1"></i> Imprimir / Guardar PDF</button>
-                    <button onclick="alert('Enlace de factura copiado al portapapeles para compartir.')" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold rounded-lg hover:bg-amber-400 transition text-xs"><i class="fa-solid fa-share-nodes mr-1"></i> Compartir</button>
-                </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+                <form id="factura-form" onsubmit="saveFacturaModal(event)" class="space-y-4">
+                    <input type="hidden" id="edit-factura-idx" value="-1">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="md:col-span-2">
+                            <label class="block font-semibold text-slate-700 mb-1">Cliente *</label>
+                            <div class="relative">
+                                <input type="text" id="fact-cliente" placeholder="Escribe el cliente..." oninput="filtrarClientes(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium focus:outline-none focus:border-amber-500" required autocomplete="off">
+                                <div id="clientes-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto hidden z-20"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Nº Factura *</label>
+                            <input type="text" id="fact-num" value="188-26" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Fecha *</label>
+                            <input type="date" id="fact-fecha" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Estado *</label>
+                            <select id="fact-estado" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+                                <option value="Vencida">VENCIDA / PENDIENTE</option>
+                                <option value="Cobrada">COBRADA</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-3">
+                        <h4 class="font-bold text-slate-800 mb-2">Detalle de Importes</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Base Imponible (€) *</label>
+                                <input type="number" step="0.01" id="fact-base" placeholder="0.00" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium" required oninput="calcularTotalModal()">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Total con IVA (21%) (€)</label>
+                                <input type="text" id="fact-total-calc" value="0,00 €" class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 font-bold text-slate-900" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-2 pt-4">
+                        <button type="button" onclick="closeFacturaModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 bg-[#0F1410] text-[#FACC15] font-bold rounded-lg hover:bg-slate-900 transition">Guardar Factura</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -544,20 +471,6 @@
             document.getElementById('clientes-dropdown').classList.add('hidden');
         }
 
-        function calcularTotalFactura() {
-            const cant = parseFloat(document.getElementById('linea-cant').value) || 0;
-            const precio = parseFloat(document.getElementById('linea-precio').value) || 0;
-            const base = cant * precio;
-            const iva = base * 0.21;
-            const total = base + iva;
-
-            document.getElementById('linea-total').value = base.toFixed(2) + ' €';
-            document.getElementById('res-base').innerText = base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
-            document.getElementById('res-iva').innerText = iva.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
-            document.getElementById('res-irpf').innerText = '0,00 €';
-            document.getElementById('res-total').innerText = total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
-        }
-
         function renderFacturasTable() {
             const tbody = document.getElementById('facturas-tbody');
             if(!tbody) return;
@@ -575,16 +488,17 @@
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-amber-50/50 transition';
                 row.innerHTML = `
-                    <td class="p-3.5 font-bold text-slate-900 cursor-pointer hover:text-amber-600" onclick="verFacturaPDF(${idx})">${f.numero}</td>
+                    <td class="p-3.5 font-bold text-slate-900">${f.numero}</td>
                     <td class="p-3.5">${f.fecha}</td>
-                    <td class="p-3.5 font-semibold text-slate-800 cursor-pointer hover:text-amber-600" onclick="verFacturaPDF(${idx})">${f.cliente}</td>
+                    <td class="p-3.5 font-semibold text-slate-800">${f.cliente}</td>
                     <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${f.categoria}</span></td>
                     <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${f.estado}</span></td>
                     <td class="p-3.5 text-right font-bold text-slate-900">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-right font-extrabold text-slate-900">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-center space-x-1">
-                        <button onclick="verFacturaPDF(${idx})" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px]" title="Ver PDF / Imprimir / Descargar"><i class="fa-solid fa-file-pdf text-rose-600"></i></button>
-                        <button onclick="alert('Enlace de factura copiado al portapapeles.')" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded font-bold text-[10px]" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                        <button onclick="descargarPDF(${idx})" class="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded font-bold text-[10px]" title="Descargar PDF Oficial"><i class="fa-solid fa-file-pdf text-rose-600"></i></button>
+                        <button onclick="editarFactura(${idx})" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-800 rounded font-bold text-[10px]" title="Editar Factura"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="compartirFactura(${idx})" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded font-bold text-[10px]" title="Compartir enlace"><i class="fa-solid fa-share-nodes"></i></button>
                         <button onclick="deleteFactura(${idx})" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded font-bold text-[10px]" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
@@ -594,60 +508,167 @@
             document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
         }
 
-        function verFacturaPDF(idx) {
-            const f = facturasData[idx];
-            const content = document.getElementById('pdf-preview-content');
-            content.innerHTML = `
-                <div class="bg-white p-8 rounded-xl shadow border border-slate-200 space-y-6">
-                    <div class="flex justify-between items-start border-b border-slate-200 pb-6">
-                        <div>
-                            <h1 class="font-extrabold text-base text-slate-900">TRANSPORTES Y EXCAVACIONES</h1>
-                            <p class="text-xs font-bold text-amber-600">LLABRÉS POCOVÍ S.L.</p>
-                            <p class="text-[10px] text-slate-500 mt-1">CIF: B16551996<br>Calle Bartomeu Oliver de Can Tunis (Son Ferriol), 32<br>07198 Palma (Baleares) España</p>
-                        </div>
-                        <div class="text-right">
-                            <h2 class="text-lg font-black text-slate-900">FACTURA</h2>
-                            <p class="text-xs font-bold text-amber-700 mt-1">Nº: ${f.numero}</p>
-                            <p class="text-[10px] text-slate-500">Fecha: ${f.fecha}</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">CLIENTE</span>
-                        <p class="font-bold text-slate-900 text-sm">${f.cliente}</p>
-                        <p class="text-[10px] text-slate-500">Mallorca (Baleares) - España</p>
-                    </div>
-                    <table class="w-full text-left text-xs">
-                        <thead class="bg-slate-900 text-white uppercase text-[10px]">
-                            <tr>
-                                <th class="p-2.5">Descripción</th>
-                                <th class="p-2.5 text-center">Cant.</th>
-                                <th class="p-2.5 text-right">Precio</th>
-                                <th class="p-2.5 text-right">Importe</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            <tr>
-                                <td class="p-2.5 font-medium">Servicio de Transportes y Excavación (${f.categoria})</td>
-                                <td class="p-2.5 text-center">1</td>
-                                <td class="p-2.5 text-right">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
-                                <td class="p-2.5 text-right font-bold">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="flex justify-end pt-4 border-t border-slate-200">
-                        <div class="w-64 space-y-1.5 text-xs">
-                            <div class="flex justify-between"><span class="text-slate-500">Base Imponible:</span><span class="font-bold">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
-                            <div class="flex justify-between"><span class="text-slate-500">IVA (21%):</span><span class="font-bold"> ${(f.base * 0.21).toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
-                            <div class="flex justify-between border-t border-slate-300 pt-2 text-sm font-black text-slate-900"><span>Total (Euro):</span><span class="text-amber-600">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</span></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('pdf-modal').classList.remove('hidden');
+        function openFacturaModal() {
+            document.getElementById('edit-factura-idx').value = '-1';
+            document.getElementById('factura-modal-title').innerHTML = '<i class="fa-solid fa-file-invoice-dollar text-[#FACC15] mr-2"></i> Crear Factura Legal';
+            document.getElementById('fact-cliente').value = '';
+            document.getElementById('fact-num').value = '188-26';
+            document.getElementById('fact-fecha').value = new Date().toISOString().split('T')[0];
+            document.getElementById('fact-estado').value = 'Vencida';
+            document.getElementById('fact-base').value = '';
+            document.getElementById('fact-total-calc').value = '0,00 €';
+            document.getElementById('factura-modal').classList.remove('hidden');
         }
 
-        function closePdfModal() {
-            document.getElementById('pdf-modal').classList.add('hidden');
+        function closeFacturaModal() {
+            document.getElementById('factura-modal').classList.add('hidden');
+        }
+
+        function calcularTotalModal() {
+            const base = parseFloat(document.getElementById('fact-base').value) || 0;
+            const total = base * 1.21;
+            document.getElementById('fact-total-calc').value = total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+        }
+
+        function editarFactura(idx) {
+            const f = facturasData[idx];
+            document.getElementById('edit-factura-idx').value = idx;
+            document.getElementById('factura-modal-title').innerHTML = `<i class="fa-solid fa-pen text-[#FACC15] mr-2"></i> Editar Factura ${f.numero}`;
+            document.getElementById('fact-cliente').value = f.cliente;
+            document.getElementById('fact-num').value = f.numero;
+            
+            // Parse date dd/mm/yy to yyyy-mm-dd
+            const parts = f.fecha.split('/');
+            if(parts.length === 3) {
+                document.getElementById('fact-fecha').value = `20${parts[2]}-${parts[1]}-${parts[0]}`;
+            } else {
+                document.getElementById('fact-fecha').value = new Date().toISOString().split('T')[0];
+            }
+            
+            document.getElementById('fact-estado').value = f.estado;
+            document.getElementById('fact-base').value = f.base;
+            calcularTotalModal();
+            document.getElementById('factura-modal').classList.remove('hidden');
+        }
+
+        function saveFacturaModal(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('edit-factura-idx').value);
+            const cliente = document.getElementById('fact-cliente').value;
+            const numero = document.getElementById('fact-num').value;
+            const fechaInput = document.getElementById('fact-fecha').value;
+            const estado = document.getElementById('fact-estado').value;
+            const base = parseFloat(document.getElementById('fact-base').value) || 0;
+            const total = base * 1.21;
+
+            const [yyyy, mm, dd] = fechaInput.split('-');
+            const fecha = `${dd}/${mm}/${yyyy.slice(-2)}`;
+
+            if (idx === -1) {
+                facturasData.unshift({ numero, fecha, cliente, categoria: "TRANSPORTES", estado, base, total });
+                alert(`¡Factura ${numero} creada correctamente!`);
+            } else {
+                facturasData[idx] = { ...facturasData[idx], numero, fecha, cliente, estado, base, total };
+                alert(`¡Factura ${numero} actualizada correctamente!`);
+            }
+
+            closeFacturaModal();
+            renderFacturasTable();
+        }
+
+        function descargarPDF(idx) {
+            const f = facturasData[idx];
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Cabecera Empresa
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(16);
+            doc.setTextColor(15, 20, 16);
+            doc.text("TRANSPORTES Y EXCAVACIONES", 20, 20);
+            doc.setFontSize(12);
+            doc.setTextColor(212, 160, 23);
+            doc.text("LLABRÉS POCOVÍ S.L.", 20, 27);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setTextColor(100, 100, 100);
+            doc.text("CIF: B16551996", 20, 34);
+            doc.text("Calle Bartomeu Oliver de Can Tunis (Son Ferriol), 32", 20, 40);
+            doc.text("07198 Palma (Baleares) España", 20, 46);
+
+            // Datos Factura
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.setTextColor(15, 20, 16);
+            doc.text("FACTURA", 140, 20);
+            doc.setFontSize(10);
+            doc.setTextColor(212, 160, 23);
+            doc.text(`Nº: ${f.numero}`, 140, 27);
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(100, 100, 100);
+            doc.text(`Fecha: ${f.fecha}`, 140, 34);
+
+            // Datos Cliente
+            doc.setDrawColor(200, 200, 200);
+            doc.setFillColor(245, 247, 245);
+            doc.roundedRect(20, 55, 170, 25, 3, 3, "FD");
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.setTextColor(120, 120, 120);
+            doc.text("DATOS DEL CLIENTE", 25, 62);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(11);
+            doc.setTextColor(15, 20, 16);
+            doc.text(f.cliente, 25, 71);
+
+            // Tabla Conceptos
+            doc.setFillColor(15, 20, 16);
+            doc.rect(20, 90, 170, 8, "F");
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.text("Descripción", 25, 95.5);
+            doc.text("Cant.", 120, 95.5);
+            doc.text("Precio (€)", 145, 95.5);
+            doc.text("Importe (€)", 170, 95.5, { align: "right" });
+
+            doc.setTextColor(50, 50, 50);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Servicio de Transportes y Excavación (${f.categoria})`, 25, 105);
+            doc.text("1", 122, 105);
+            doc.text(f.base.toFixed(2) + " €", 155, 105, { align: "right" });
+            doc.text(f.base.toFixed(2) + " €", 185, 105, { align: "right" });
+
+            // Totales
+            const startY = 125;
+            doc.line(120, startY, 190, startY);
+            doc.text("Base Imponible:", 135, startY + 6, { align: "right" });
+            doc.text(f.base.toFixed(2) + " €", 185, startY + 6, { align: "right" });
+
+            doc.text("IVA (21%):", 135, startY + 13, { align: "right" });
+            doc.text((f.base * 0.21).toFixed(2) + " €", 185, startY + 13, { align: "right" });
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(11);
+            doc.setTextColor(15, 20, 16);
+            doc.text("TOTAL:", 135, startY + 22, { align: "right" });
+            doc.setTextColor(212, 160, 23);
+            doc.text(f.total.toFixed(2) + " €", 185, startY + 22, { align: "right" });
+
+            // Descargar archivo PDF
+            doc.save(`Factura_${f.numero}.pdf`);
+        }
+
+        function compartirFactura(idx) {
+            const f = facturasData[idx];
+            const texto = `Factura ${f.numero} de Llabrés Pocoví S.L. para ${f.cliente} por importe de ${f.total.toFixed(2)}€ (${f.estado}).`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(texto);
+                alert(`¡Enlace y datos de la factura ${f.numero} copiado al portapapeles para compartir por WhatsApp o Email!`);
+            } else {
+                alert(texto);
+            }
         }
 
         function deleteFactura(idx) {
@@ -655,39 +676,6 @@
                 facturasData.splice(idx, 1);
                 renderFacturasTable();
             }
-        }
-
-        function saveFactura(e) {
-            e.preventDefault();
-            const cliente = document.getElementById('fact-cliente').value;
-            const num = document.getElementById('fact-num').value;
-            const serie = document.getElementById('fact-serie').value;
-            const fechaVal = document.getElementById('fact-fecha').value;
-            const estadoVal = document.getElementById('fact-estado').value;
-            
-            const cant = parseFloat(document.getElementById('linea-cant').value) || 0;
-            const precio = parseFloat(document.getElementById('linea-precio').value) || 0;
-            const base = cant * precio;
-            const total = base * 1.21;
-
-            const [yyyy, mm, dd] = fechaVal ? fechaVal.split('-') : ['2026', '12', '03'];
-            const fechaFormateada = `${dd}/${mm}/${yyyy}`;
-
-            const nuevaFactura = {
-                numero: num + serie,
-                fecha: fechaFormateada,
-                cliente: cliente,
-                categoria: "TRANSPORTES",
-                estado: estadoVal,
-                base: base,
-                total: total
-            };
-
-            facturasData.unshift(nuevaFactura);
-            document.getElementById('fact-num').value = parseInt(num) + 1;
-            renderFacturasTable();
-            switchView('facturas');
-            verFacturaPDF(0); // Abre el PDF generado al instante
         }
 
         let vehiculosData = [
@@ -886,7 +874,7 @@
         }
 
         function switchView(viewName) {
-            ['resumen', 'albaranes', 'facturas', 'crear-factura', 'partes', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
+            ['resumen', 'albaranes', 'facturas', 'partes', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
@@ -896,7 +884,7 @@
                 }
             });
             const targetEl = document.getElementById('view-' + viewName);
-            const targetNav = document.getElementById('nav-' + (viewName === 'crear-factura' ? 'facturas' : viewName));
+            const targetNav = document.getElementById('nav-' + viewName);
             if (targetEl) targetEl.classList.remove('hidden');
             if (targetNav) {
                 targetNav.classList.remove('hover:bg-slate-900', 'hover:text-white', 'text-slate-300');
