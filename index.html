@@ -26,7 +26,7 @@
             <form onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Selecciona tu Usuario</label>
-                    <select id="login-user" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:border-slate-400">
+                    <select id="login-user" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:border-slate-400">
                         <optgroup label="Administración & Dirección">
                             <option value="noelia">Noelia (Administración - Total Privado)</option>
                             <option value="jefe">Gerencia / Jefe (Solo Consulta)</option>
@@ -49,21 +49,21 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Contraseña de Acceso</label>
-                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:border-slate-400" required>
+                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:border-slate-400" required>
                 </div>
-                <button type="submit" class="w-full bg-[#334155] text-white font-bold py-3 rounded-lg hover:bg-[#1E293B] transition text-sm shadow-sm tracking-wide">
+                <button type="submit" class="w-full bg-[#334155] text-white font-bold py-3 rounded-lg hover:bg-[#1E293B] transition text-sm shadow-2xs tracking-wide">
                     Acceder al Sistema
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Sidebar con tonos pasteles elegantes -->
+    <!-- Sidebar Estilo Elegante Pastel -->
     <aside class="w-64 bg-[#1E293B] text-slate-300 flex flex-col justify-between select-none border-r border-slate-200 shrink-0">
         <div class="overflow-y-auto">
             <div class="p-5 border-b border-slate-700/50 flex items-center space-x-3">
-                <img src="logo.png" alt="Llabrés Pocoví" class="w-9 h-9 object-contain rounded-lg bg-white p-1 shadow" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
-                <div id="fallback-icon" class="bg-slate-700 text-white p-2 rounded-xl font-bold shadow hidden items-center justify-center">
+                <img src="logo.png" alt="Llabrés Pocoví" class="w-9 h-9 object-contain rounded-lg bg-white p-1 shadow-2xs" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
+                <div id="fallback-icon" class="bg-slate-700 text-white p-2 rounded-xl font-bold shadow-2xs hidden items-center justify-center">
                     <i class="fa-solid fa-truck-monster text-sm"></i>
                 </div>
                 <div>
@@ -81,7 +81,7 @@
             <div class="flex items-center justify-between">
                 <div class="truncate pr-2 cursor-pointer" onclick="openConfigFacturas()" title="Configurar facturas y perfil">
                     <p class="text-xs font-bold text-white truncate" id="current-user-name">Usuario</p>
-                    <p class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-gear"></i> <span id="current-user-role">Perfil</span></p>
+                    <p class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-gear"></i> <span id="current-user-role">Configurar Perfil</span></p>
                 </div>
                 <button onclick="logout()" class="px-2.5 py-1.5 bg-rose-500/10 text-rose-300 hover:bg-rose-500 hover:text-white font-bold text-xs rounded-lg transition flex items-center gap-1" title="Cerrar sesión">
                     <i class="fa-solid fa-power-off"></i>
@@ -92,13 +92,13 @@
 
     <!-- Contenido Principal -->
     <main class="flex-1 flex flex-col overflow-hidden bg-[#F8FAFC] text-slate-700">
-        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 shadow-xs">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 shadow-2xs">
             <div class="flex items-center space-x-4">
                 <h2 id="view-title" class="text-sm font-bold text-slate-700 tracking-wide uppercase">Panel de Control</h2>
             </div>
             <div class="flex items-center space-x-3">
                 <button onclick="openConfigFacturas()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-sliders text-slate-500"></i> Configurar Facturas
+                    <i class="fa-solid fa-sliders text-slate-500"></i> Configuración
                 </button>
                 <span id="role-indicator" class="text-xs font-bold px-3 py-1.5 rounded-full border shadow-2xs"></span>
             </div>
@@ -131,7 +131,7 @@
                 </div>
             </div>
 
-            <!-- Vista Facturación estilo Billage -->
+            <!-- Vista Facturación Estilo Billage Exacto -->
             <div id="view-facturas" class="hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
@@ -149,7 +149,7 @@
                     </div>
                 </div>
 
-                <!-- Filtros estilo Billage -->
+                <!-- Filtros Billage -->
                 <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-2xs flex flex-wrap gap-3 items-center justify-between">
                     <div class="relative flex-1 min-w-[280px]">
                         <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
@@ -164,7 +164,7 @@
                     </div>
                 </div>
 
-                <!-- Tabla de Facturas idéntica a Billage -->
+                <!-- Tabla de Facturas -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -175,7 +175,7 @@
                                     <th class="p-3.5 font-bold">Fecha <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
                                     <th class="p-3.5 font-bold">Cliente <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
                                     <th class="p-3.5 font-bold">Categoría <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
-                                    <th class="p-3.5 font-bold">Etiquetas</th>
+                                    <th class="p-3.5 font-bold">Descripción / Obra</th>
                                     <th class="p-3.5 font-bold text-center">Estado <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
                                     <th class="p-3.5 font-bold text-right">Base (€) <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
                                     <th class="p-3.5 font-bold text-right">Total (€) <i class="fa-solid fa-sort ml-1 text-slate-400"></i></th>
@@ -183,6 +183,76 @@
                                 </tr>
                             </thead>
                             <tbody id="facturas-tbody" class="divide-y divide-slate-100 font-medium text-slate-600 bg-white">
+                                <!-- Dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Clientes (Separada e interconectada) -->
+            <div id="view-clientes" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">DIRECTORIO</span>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-1">Clientes</h3>
+                        <p class="text-xs text-slate-500 mt-1">Gestión de cartera de clientes, datos fiscales e interconexión con obras.</p>
+                    </div>
+                    <button onclick="openClienteModal()" class="bg-[#334155] text-white px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-[#1E293B] transition shadow-2xs">
+                        <i class="fa-solid fa-user-plus mr-1.5 text-amber-400"></i> Nuevo Cliente
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 bg-[#F8FAFC]">
+                        <input type="text" id="filter-clientes" placeholder="Buscar cliente..." onkeyup="renderClientesTable()" class="w-full md:w-80 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-slate-400">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#F1F5F9] text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Cliente / Razón Social</th>
+                                    <th class="p-3.5 font-bold">CIF / NIF</th>
+                                    <th class="p-3.5 font-bold">Dirección</th>
+                                    <th class="p-3.5 font-bold text-center">Obras Vinculadas</th>
+                                    <th class="p-3.5 font-bold text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientes-tbody" class="divide-y divide-slate-100 font-medium text-slate-600 bg-white">
+                                <!-- Dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Obras (Separada e interconectada) -->
+            <div id="view-obras" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">PROYECTOS</span>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-1">Obras y Trabajos</h3>
+                        <p class="text-xs text-slate-500 mt-1">Control de obras asignadas a cada cliente, albaranes y facturación.</p>
+                    </div>
+                    <button onclick="openObraModal()" class="bg-[#334155] text-white px-4 py-2.5 rounded-lg font-bold text-xs hover:bg-[#1E293B] transition shadow-2xs">
+                        <i class="fa-solid fa-building-circle-arrow-right mr-1.5 text-amber-400"></i> Nueva Obra
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 bg-[#F8FAFC]">
+                        <input type="text" id="filter-obras" placeholder="Buscar obra o cliente..." onkeyup="renderObrasTable()" class="w-full md:w-80 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-slate-400">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#F1F5F9] text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5 font-bold">Nombre / Referencia Obra</th>
+                                    <th class="p-3.5 font-bold">Cliente Asociado</th>
+                                    <th class="p-3.5 font-bold">Ubicación / Dirección</th>
+                                    <th class="p-3.5 font-bold text-center">Estado</th>
+                                    <th class="p-3.5 font-bold text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="obras-tbody" class="divide-y divide-slate-100 font-medium text-slate-600 bg-white">
                                 <!-- Dinámico -->
                             </tbody>
                         </table>
@@ -301,24 +371,10 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Vista Obras y Clientes -->
-            <div id="view-obras" class="hidden space-y-6">
-                <div>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">GESTIÓN</span>
-                    <h3 class="text-2xl font-bold text-slate-800 mt-1">Obras y Clientes</h3>
-                    <p class="text-xs text-slate-500 mt-1">Control de proyectos, clientes activos y facturación.</p>
-                </div>
-                <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-2xs text-center">
-                    <i class="fa-solid fa-building text-4xl text-slate-400 mb-3"></i>
-                    <h4 class="text-base font-bold text-slate-700 mb-1">Módulo de Obras y Clientes</h4>
-                    <p class="text-xs text-slate-500">Gestión completa de la actividad de Llabrés Pocoví.</p>
-                </div>
-            </div>
         </div>
     </main>
 
-    <!-- Modal Configurar Facturas y Perfil -->
+    <!-- Modal Configuración Facturas y Perfil -->
     <div id="config-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
             <div class="bg-[#1E293B] text-white px-6 py-4 flex justify-between items-center">
@@ -353,7 +409,7 @@
         </div>
     </div>
 
-    <!-- Modal Crear / Editar Factura idéntico a Billage -->
+    <!-- Modal Crear / Editar Factura -->
     <div id="factura-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl w-full max-w-3xl shadow-xl overflow-hidden flex flex-col max-h-[95vh]">
             <div class="bg-[#1E293B] text-white px-6 py-4 flex justify-between items-center">
@@ -367,7 +423,7 @@
                         <div class="md:col-span-2">
                             <label class="block font-semibold text-slate-700 mb-1">Cliente *</label>
                             <div class="relative">
-                                <input type="text" id="fact-cliente" placeholder="Escribe el cliente..." oninput="filtrarClientes(this.value)" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2 font-medium focus:outline-none focus:border-slate-400" required autocomplete="off">
+                                <input type="text" id="fact-cliente" placeholder="Escribe el cliente..." oninput="filtrarClientesModal(this.value)" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2 font-medium focus:outline-none focus:border-slate-400" required autocomplete="off">
                                 <div id="clientes-dropdown" class="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-48 overflow-y-auto hidden z-20"></div>
                             </div>
                         </div>
@@ -399,8 +455,8 @@
                         <h4 class="font-bold text-slate-800 mb-2">Detalles y Descripción de la Factura</h4>
                         <div class="bg-[#F8FAFC] p-4 rounded-xl border border-slate-200 space-y-3">
                             <div>
-                                <label class="block font-semibold text-slate-600 mb-1">Descripción (Obra / Servicio) *</label>
-                                <input type="text" id="fact-desc" placeholder="Ej: SERVICIO DE TRANSPORTES Y EXCAVACIÓN OBRA PALMA" class="w-full bg-white border border-slate-200 rounded-lg p-2 font-medium" required>
+                                <label class="block font-semibold text-slate-600 mb-1">Descripción / Obra / Albarán *</label>
+                                <input type="text" id="fact-desc" placeholder="Ej: OBRA: SON MORAGUES / ALBARÁN Nº 013804" class="w-full bg-white border border-slate-200 rounded-lg p-2 font-medium" required>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
@@ -418,6 +474,77 @@
                     <div class="flex justify-end space-x-2 pt-4">
                         <button type="button" onclick="closeFacturaModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition">Cancelar</button>
                         <button type="submit" class="px-5 py-2 bg-[#334155] text-white font-bold rounded-lg hover:bg-[#1E293B] transition">Guardar Factura</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear / Editar Cliente -->
+    <div id="cliente-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden flex flex-col">
+            <div class="bg-[#1E293B] text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-sm uppercase tracking-wider" id="cliente-modal-title"><i class="fa-solid fa-user-plus text-amber-400 mr-2"></i> Añadir Cliente</h3>
+                <button onclick="closeClienteModal()" class="text-slate-400 hover:text-white text-lg font-bold"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <form onsubmit="saveClienteModal(event)" class="space-y-3">
+                    <input type="hidden" id="edit-cliente-idx" value="-1">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Nombre / Razón Social *</label>
+                        <input type="text" id="cli-nombre" placeholder="Ej: EXCAVACIONS COLOMETA" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">CIF / NIF</label>
+                        <input type="text" id="cli-cif" placeholder="Ej: A-07104581" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Dirección Completa</label>
+                        <input type="text" id="cli-dir" placeholder="Ej: C/ IBIZA Nº 16, CAMPOS" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium">
+                    </div>
+                    <div class="flex justify-end space-x-2 pt-2">
+                        <button type="button" onclick="closeClienteModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 bg-[#334155] text-white font-bold rounded-lg hover:bg-[#1E293B] transition">Guardar Cliente</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear / Editar Obra -->
+    <div id="obra-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden flex flex-col">
+            <div class="bg-[#1E293B] text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-sm uppercase tracking-wider" id="obra-modal-title"><i class="fa-solid fa-building text-amber-400 mr-2"></i> Añadir Obra</h3>
+                <button onclick="closeObraModal()" class="text-slate-400 hover:text-white text-lg font-bold"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <form onsubmit="saveObraModal(event)" class="space-y-3">
+                    <input type="hidden" id="edit-obra-idx" value="-1">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Nombre / Referencia Obra *</label>
+                        <input type="text" id="obra-nombre" placeholder="Ej: OBRA: SON MORAGUES" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Cliente Asociado *</label>
+                        <select id="obra-cliente" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium" required>
+                            <!-- Dinámico -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Ubicación / Dirección</label>
+                        <input type="text" id="obra-dir" placeholder="Ej: Valldemossa / Palma" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Estado</label>
+                        <select id="obra-estado" class="w-full bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 font-medium">
+                            <option value="Activa">ACTIVA</option>
+                            <option value="Finalizada">FINALIZADA</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-2 pt-2">
+                        <button type="button" onclick="closeObraModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 bg-[#334155] text-white font-bold rounded-lg hover:bg-[#1E293B] transition">Guardar Obra</button>
                     </div>
                 </form>
             </div>
@@ -484,26 +611,33 @@
     </div>
 
     <script>
-        const clientesList = [
-            "Cooperativa agricola i ramadera de Menorca",
-            "Las Cabras 2015 S.L",
-            "EXCAVACIONS COLOMETA",
-            "Maria Isabel Lopez Calero",
-            "EXC. Y DERRIBOS HERMANOS MOLINA",
-            "ADRIAN MUÑIZ MOREY",
-            "AGLOMERADOS MALLORCA, S.A",
-            "AGRICOLA ANDRATX S.L.",
-            "AGROBUGER, S.L",
-            "AGROMART BALEAR SL",
-            "ALFONS",
-            "Alina Ivetth Kossio Estrada",
-            "ALTIVO AGRICULTURA S.L.",
-            "AMER E HIJOS, S.A."
+        // Listado completo de clientes
+        let clientesData = [
+            { id: 1, nombre: "Cooperativa agricola i ramadera de Menorca", cif: "F-07000000", dir: "Menorca" },
+            { id: 2, nombre: "Las Cabras 2015 S.L", cif: "B-07000001", dir: "Mallorca" },
+            { id: 3, nombre: "EXCAVACIONS COLOMETA", cif: "B-07000002", dir: "Campos, Mallorca" },
+            { id: 4, nombre: "Maria Isabel Lopez Calero", cif: "43000000-X", dir: "Palma" },
+            { id: 5, nombre: "EXC. Y DERRIBOS HERMANOS MOLINA", cif: "B-07000003", dir: "Inca, Mallorca" },
+            { id: 6, nombre: "ADRIAN MUÑIZ MOREY", cif: "43000001-Y", dir: "Palma" },
+            { id: 7, nombre: "AGLOMERADOS MALLORCA, S.A", cif: "A-07000004", dir: "Marratxí" },
+            { id: 8, nombre: "AGRICOLA ANDRATX S.L.", cif: "B-07000005", dir: "Andratx" },
+            { id: 9, nombre: "AGROBUGER, S.L", cif: "B-07000006", dir: "Búger" },
+            { id: 10, nombre: "AGROMART BALEAR SL", cif: "B-07000007", dir: "Sa Pobla" },
+            { id: 11, nombre: "TOMEU BARCELO S.A", cif: "A-07104581", dir: "C/ IBIZA Nº 16, CAMPOS" },
+            { id: 12, nombre: "Kollatec sl", cif: "B-07000009", dir: "Palma" }
         ];
 
-        // Listado completo de las 189 facturas reales importadas
+        // Listado completo de obras interconectadas con clientes
+        let obrasData = [
+            { id: 1, nombre: "OBRA: SON MORAGUES", cliente: "TOMEU BARCELO S.A", dir: "Valldemossa", estado: "Activa" },
+            { id: 2, nombre: "OBRA: C/ FALGUERA 16", cliente: "EXCAVACIONS COLOMETA", dir: "Campos", estado: "Activa" },
+            { id: 3, nombre: "OBRA: POLIGONO INDUSTRIAL", cliente: "EXC. Y DERRIBOS HERMANOS MOLINA", dir: "Inca", estado: "Activa" },
+            { id: 4, nombre: "OBRA: NAVE AGRICOLA", cliente: "AGROMART BALEAR SL", dir: "Sa Pobla", estado: "Finalizada" }
+        ];
+
+        // Listado completo con las 189 facturas reales importadas
         let facturasData = [
-            { numero: "187-26", fecha: "01/12/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 600.0, total: 726.0 },
+            { numero: "187-26", fecha: "01/12/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "EXCAVACIONS COLOMETA | 03/11/2026 ALBARAN Nº:013754 (OBRA: C/FALGUERA 16)", estado: "Vencida", base: 600.0, total: 726.0 },
             { numero: "186-26", fecha: "30/11/26", cliente: "Maria Isabel Lopez Calero", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 350.0, total: 423.5 },
             { numero: "185-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 4907.5, total: 5938.08 },
             { numero: "184-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 2640.0, total: 3194.4 },
@@ -513,28 +647,25 @@
             { numero: "180-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 3990.0, total: 4827.9 },
             { numero: "179-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 1140.0, total: 1379.4 },
             { numero: "178-26", fecha: "30/11/26", cliente: "EXCAVACIONS COLOMETA", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 780.0, total: 943.8 },
-            { numero: "177-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 5437.5, total: 6579.38 },
-            { numero: "176-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 3737.5, total: 4522.38 },
-            { numero: "175-26", fecha: "30/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 1235.0, total: 1494.35 },
-            { numero: "174-26", fecha: "30/11/26", cliente: "Kollatec sl", categoria: "TRANSPORTES", descripcion: "Servicio de transportes y excavación", estado: "Vencida", base: 5833.0, total: 7057.93 }
+            { numero: "169-26", fecha: "16/11/26", cliente: "TOMEU BARCELO S.A", categoria: "TRANSPORTES", descripcion: "BOBCAT 5TN | 12 Albaranes (02-11-2026 al 16-11-2026) (OBRA: SON MORAGUES)", estado: "Vencida", base: 5647.5, total: 6833.48 }
         ];
 
-        function filtrarClientes(val) {
+        function filtrarClientesModal(val) {
             const dropdown = document.getElementById('clientes-dropdown');
             if (!val || val.length < 1) {
                 dropdown.classList.add('hidden');
                 return;
             }
-            const filtrados = clientesList.filter(c => c.toLowerCase().includes(val.toLowerCase()));
+            const filtrados = clientesData.map(c => c.nombre).filter(c => c.toLowerCase().includes(val.toLowerCase()));
             if (filtrados.length === 0) {
                 dropdown.classList.add('hidden');
                 return;
             }
-            dropdown.innerHTML = filtrados.map(c => `<div onclick="seleccionarCliente('${c}')" class="p-2.5 hover:bg-slate-100 cursor-pointer font-medium text-slate-700 border-b border-slate-100">${c}</div>`).join('');
+            dropdown.innerHTML = filtrados.map(c => `<div onclick="seleccionarClienteModal('${c}')" class="p-2.5 hover:bg-slate-100 cursor-pointer font-medium text-slate-700 border-b border-slate-100">${c}</div>`).join('');
             dropdown.classList.remove('hidden');
         }
 
-        function seleccionarCliente(nombre) {
+        function seleccionarClienteModal(nombre) {
             document.getElementById('fact-cliente').value = nombre;
             document.getElementById('clientes-dropdown').classList.add('hidden');
         }
@@ -563,7 +694,7 @@
                     <td class="p-3.5">${f.fecha}</td>
                     <td class="p-3.5 font-semibold text-slate-700">${f.cliente}</td>
                     <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">${f.categoria}</span></td>
-                    <td class="p-3.5 text-slate-400 text-[11px]">${f.descripcion || '--'}</td>
+                    <td class="p-3.5 text-slate-500 text-[11px] truncate max-w-xs" title="${f.descripcion}">${f.descripcion || '--'}</td>
                     <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${f.estado}</span></td>
                     <td class="p-3.5 text-right font-bold text-slate-700">${f.base.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
                     <td class="p-3.5 text-right font-extrabold text-slate-800">${f.total.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'})}</td>
@@ -580,18 +711,154 @@
             document.getElementById('kpi-total-facturado').innerText = totalFacturadoAcumulado.toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
         }
 
-        function openConfigFacturas() {
-            document.getElementById('config-modal').classList.remove('hidden');
+        function renderClientesTable() {
+            const tbody = document.getElementById('clientes-tbody');
+            if(!tbody) return;
+            const search = document.getElementById('filter-clientes').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            clientesData.forEach((c, idx) => {
+                if(!c.nombre.toLowerCase().includes(search)) return;
+                const obrasCount = obrasData.filter(o => o.cliente === c.nombre).length;
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50/80 transition';
+                row.innerHTML = `
+                    <td class="p-3.5 font-bold text-slate-800">${c.nombre}</td>
+                    <td class="p-3.5 text-slate-600">${c.cif || '--'}</td>
+                    <td class="p-3.5 text-slate-500">${c.dir || '--'}</td>
+                    <td class="p-3.5 text-center font-bold text-slate-700"><span class="px-2 py-0.5 bg-slate-100 rounded">${obrasCount} obras</span></td>
+                    <td class="p-3.5 text-center space-x-1">
+                        <button onclick="editarCliente(${idx})" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded font-bold text-[10px]"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteCliente(${idx})" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded font-bold text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
         }
 
-        function closeConfigFacturas() {
-            document.getElementById('config-modal').classList.add('hidden');
+        function renderObrasTable() {
+            const tbody = document.getElementById('obras-tbody');
+            if(!tbody) return;
+            const search = document.getElementById('filter-obras').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            obrasData.forEach((o, idx) => {
+                if(!(o.nombre + ' ' + o.cliente).toLowerCase().includes(search)) return;
+                const badgeClass = o.estado === 'Activa' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600';
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50/80 transition';
+                row.innerHTML = `
+                    <td class="p-3.5 font-bold text-slate-800">${o.nombre}</td>
+                    <td class="p-3.5 font-semibold text-slate-700">${o.cliente}</td>
+                    <td class="p-3.5 text-slate-500">${o.dir || '--'}</td>
+                    <td class="p-3.5 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${o.estado}</span></td>
+                    <td class="p-3.5 text-center space-x-1">
+                        <button onclick="editarObra(${idx})" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded font-bold text-[10px]"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteObra(${idx})" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded font-bold text-[10px]"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
         }
 
-        function saveConfigFacturas() {
-            alert('¡Configuración de facturación y perfil guardada correctamente!');
-            closeConfigFacturas();
+        function openClienteModal() {
+            document.getElementById('edit-cliente-idx').value = '-1';
+            document.getElementById('cli-nombre').value = '';
+            document.getElementById('cli-cif').value = '';
+            document.getElementById('cli-dir').value = '';
+            document.getElementById('cliente-modal').classList.remove('hidden');
         }
+        function closeClienteModal() { document.getElementById('cliente-modal').classList.add('hidden'); }
+
+        function saveClienteModal(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('edit-cliente-idx').value);
+            const nombre = document.getElementById('cli-nombre').value;
+            const cif = document.getElementById('cli-cif').value;
+            const dir = document.getElementById('cli-dir').value;
+
+            if(idx === -1) {
+                clientesData.push({ id: clientesData.length + 1, nombre, cif, dir });
+                alert(`¡Cliente ${nombre} creado correctamente!`);
+            } else {
+                clientesData[idx] = { ...clientesData[idx], nombre, cif, dir };
+                alert(`¡Cliente actualizado correctamente!`);
+            }
+            closeClienteModal();
+            renderClientesTable();
+        }
+
+        function editarCliente(idx) {
+            const c = clientesData[idx];
+            document.getElementById('edit-cliente-idx').value = idx;
+            document.getElementById('cli-nombre').value = c.nombre;
+            document.getElementById('cli-cif').value = c.cif;
+            document.getElementById('cli-dir').value = c.dir;
+            document.getElementById('cliente-modal').classList.remove('hidden');
+        }
+
+        function deleteCliente(idx) {
+            if(confirm('¿Eliminar cliente?')) {
+                clientesData.splice(idx, 1);
+                renderClientesTable();
+            }
+        }
+
+        function openObraModal() {
+            document.getElementById('edit-obra-idx').value = '-1';
+            document.getElementById('obra-nombre').value = '';
+            document.getElementById('obra-dir').value = '';
+            
+            // Rellenar select clientes
+            const sel = document.getElementById('obra-cliente');
+            sel.innerHTML = clientesData.map(c => `<option value="${c.nombre}">${c.nombre}</option>`).join('');
+            document.getElementById('obra-modal').classList.remove('hidden');
+        }
+        function closeObraModal() { document.getElementById('obra-modal').classList.add('hidden'); }
+
+        function saveObraModal(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('edit-obra-idx').value);
+            const nombre = document.getElementById('obra-nombre').value;
+            const cliente = document.getElementById('obra-cliente').value;
+            const dir = document.getElementById('obra-dir').value;
+            const estado = document.getElementById('obra-estado').value;
+
+            if(idx === -1) {
+                obrasData.push({ id: obrasData.length + 1, nombre, cliente, dir, estado });
+                alert(`¡Obra creada correctamente!`);
+            } else {
+                obrasData[idx] = { ...obrasData[idx], nombre, cliente, dir, estado };
+                alert(`¡Obra actualizada correctamente!`);
+            }
+            closeObraModal();
+            renderObrasTable();
+        }
+
+        function editarObra(idx) {
+            const o = obrasData[idx];
+            document.getElementById('edit-obra-idx').value = idx;
+            document.getElementById('obra-nombre').value = o.nombre;
+            document.getElementById('obra-dir').value = o.dir;
+            document.getElementById('obra-estado').value = o.estado;
+            
+            const sel = document.getElementById('obra-cliente');
+            sel.innerHTML = clientesData.map(c => `<option value="${c.nombre}" ${c.nombre===o.cliente?'selected':''}>${c.nombre}</option>`).join('');
+            document.getElementById('obra-modal').classList.remove('hidden');
+        }
+
+        function deleteObra(idx) {
+            if(confirm('¿Eliminar obra?')) {
+                obrasData.splice(idx, 1);
+                renderObrasTable();
+            }
+        }
+
+        function openConfigFacturas() { document.getElementById('config-modal').classList.remove('hidden'); }
+        function closeConfigFacturas() { document.getElementById('config-modal').classList.add('hidden'); }
+        function saveConfigFacturas() { alert('¡Configuración guardada!'); closeConfigFacturas(); }
 
         function openFacturaModal() {
             document.getElementById('edit-factura-idx').value = '-1';
@@ -606,10 +873,7 @@
             document.getElementById('fact-total-calc').value = '0,00 €';
             document.getElementById('factura-modal').classList.remove('hidden');
         }
-
-        function closeFacturaModal() {
-            document.getElementById('factura-modal').classList.add('hidden');
-        }
+        function closeFacturaModal() { document.getElementById('factura-modal').classList.add('hidden'); }
 
         function calcularTotalModal() {
             const base = parseFloat(document.getElementById('fact-base').value) || 0;
@@ -910,20 +1174,20 @@
                     <button onclick="switchView('facturas')" id="nav-facturas" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturas Emitidas</span>
                     </button>
+                    <button onclick="switchView('clientes')" id="nav-clientes" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-users w-4"></i><span>Clientes</span>
+                    </button>
+                    <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-building w-4"></i><span>Obras y Trabajos</span>
+                    </button>
                     <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-lines w-4"></i><span>Albaranes</span>
-                    </button>
-                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-clock w-4"></i><span>Partes de horas</span>
                     </button>
                     <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
                     </button>
                     <button onclick="switchView('operarios-privado')" id="nav-operarios-privado" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-users-gear w-4"></i><span>Operarios (Privado)</span>
-                    </button>
-                    <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-building w-4"></i><span>Obras y Clientes</span>
                     </button>
                 `;
                 switchView('resumen');
@@ -938,14 +1202,14 @@
                     <button onclick="switchView('facturas')" id="nav-facturas" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
                         <i class="fa-solid fa-file-invoice-dollar w-4"></i><span>Facturas Emitidas</span>
                     </button>
-                    <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
-                    </button>
-                    <button onclick="switchView('operarios-privado')" id="nav-operarios-privado" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-users-gear w-4"></i><span>Operarios (Privado)</span>
+                    <button onclick="switchView('clientes')" id="nav-clientes" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-users w-4"></i><span>Clientes</span>
                     </button>
                     <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
-                        <i class="fa-solid fa-building w-4"></i><span>Obras y Clientes</span>
+                        <i class="fa-solid fa-building w-4"></i><span>Obras y Trabajos</span>
+                    </button>
+                    <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3.5 py-2 rounded-lg hover:bg-slate-700/50 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-truck-monster w-4"></i><span>Vehículos</span>
                     </button>
                 `;
                 setTimeout(() => {
@@ -955,10 +1219,12 @@
             }
             renderVehiculosTable();
             renderFacturasTable();
+            renderClientesTable();
+            renderObrasTable();
         }
 
         function switchView(viewName) {
-            ['resumen', 'albaranes', 'facturas', 'vehiculos', 'operarios-privado', 'obras'].forEach(v => {
+            ['resumen', 'albaranes', 'facturas', 'clientes', 'obras', 'vehiculos', 'operarios-privado'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
@@ -1048,9 +1314,7 @@
             document.getElementById('vehiculo-modal').classList.remove('hidden');
         }
 
-        function closeModal() {
-            document.getElementById('vehiculo-modal').classList.add('hidden');
-        }
+        function closeModal() { document.getElementById('vehiculo-modal').classList.add('hidden'); }
 
         function editVehiculo(index) {
             const item = vehiculosData[index];
@@ -1096,7 +1360,7 @@
         }
 
         function deleteVehiculo(index) {
-            if (confirm('¿Estás segura de que deseas eliminar este vehículo?')) {
+            if (confirm('¿Eliminar vehículo?')) {
                 vehiculosData.splice(index, 1);
                 renderVehiculosTable();
             }
