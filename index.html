@@ -9,22 +9,59 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
-            #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 20px; background: white; }
-            .no-print { display: none !important; }
-        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased h-screen flex overflow-hidden">
+<body class="bg-slate-900 text-slate-100 antialiased h-screen flex overflow-hidden">
+
+    <!-- Pantalla de Login / Autenticación Individual -->
+    <div id="login-screen" class="fixed inset-0 bg-[#0F1410] z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700/80 p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <div class="text-center mb-6">
+                <img src="logo.png" alt="Llabrés Pocoví" class="w-16 h-16 object-contain mx-auto mb-3 rounded-xl bg-white p-1" onerror="this.style.display='none'">
+                <h1 class="text-xl font-bold text-white">LLABRÉS POCOVÍ S.L.</h1>
+                <p class="text-xs text-[#FACC15] font-semibold uppercase tracking-wider mt-1">Acceso Personalizado Operarios y Gestión</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Selecciona tu Usuario</label>
+                    <select id="login-user" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FACC15]">
+                        <optgroup label="Administración & Dirección">
+                            <option value="noelia">Noelia (Administración - Total)</option>
+                            <option value="jefe">Gerencia / Jefe (Solo Consulta)</option>
+                        </optgroup>
+                        <optgroup label="Operarios y Conductores">
+                            <option value="antonio_ramis">Antonio Ramis Nadal</option>
+                            <option value="pedro_cantero">Pedro Cantero Medina</option>
+                            <option value="jean_gbayoro">Jean Gbayoro</option>
+                            <option value="joan_didad">Joan Didad Orell Moreno</option>
+                            <option value="junior">Junior</option>
+                            <option value="marcell">Marcell</option>
+                            <option value="marck">Marck</option>
+                            <option value="bartolome">Bartolomé Diego Ponce García</option>
+                            <option value="antonio_coll">Antonio Coll Regis</option>
+                            <option value="juan_david">Juan David León Zambrano</option>
+                            <option value="francisco_torrens">Francisco Torrens Salleins</option>
+                            <option value="carlos_olivares">Carlos Olivares</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Contraseña de Acceso</label>
+                    <input type="password" id="login-pass" placeholder="Introduce tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FACC15]" required>
+                </div>
+                <button type="submit" class="w-full bg-[#FACC15] text-slate-950 font-bold py-2.5 rounded-lg hover:bg-amber-400 transition text-sm shadow-md">
+                    Entrar a mi Panel
+                </button>
+                <p class="text-[10px] text-slate-400 text-center mt-3">Clave Operarios: <span class="text-[#FACC15] font-semibold">1234</span> | Noelia: <span class="text-[#FACC15] font-semibold">admin</span> | Jefe: <span class="text-[#FACC15] font-semibold">ver</span></p>
+            </form>
+        </div>
+    </div>
 
     <!-- Sidebar Estilo Corporativo Llabrés Pocoví -->
     <aside class="w-64 bg-[#0F1410] text-slate-300 flex flex-col justify-between select-none border-r border-slate-800 shrink-0">
         <div class="overflow-y-auto">
             <!-- Header Logo Corporativo -->
             <div class="p-5 border-b border-slate-800/80 flex items-center space-x-3">
-                <!-- Si subes tu logo como 'logo.png', se mostrará aquí automáticamente -->
                 <img src="logo.png" alt="Llabrés Pocoví" class="w-10 h-10 object-contain rounded-lg bg-white p-1" onerror="this.style.display='none'; document.getElementById('fallback-icon').style.display='flex';">
                 <div id="fallback-icon" class="bg-[#FACC15] text-[#0F1410] p-2.5 rounded-xl font-bold shadow-md hidden items-center justify-center">
                     <i class="fa-solid fa-truck-monster text-lg"></i>
@@ -36,121 +73,181 @@
             </div>
 
             <!-- Menu Navigation -->
-            <nav class="p-3 space-y-1 text-sm font-medium">
-                <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
-                    <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen</span>
-                </button>
-                <button onclick="switchView('obras')" id="nav-obras" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-hard-hat w-5"></i><span>Obras</span>
-                </button>
-                <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-truck-fast w-5"></i><span>Albaranes</span>
-                </button>
-                <button onclick="switchView('facturas')" id="nav-facturas" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-file-invoice-dollar w-5"></i><span>Facturas</span>
-                </button>
-                <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-clock w-5"></i><span>Partes de horas</span>
-                </button>
-                <button onclick="switchView('operarios')" id="nav-operarios" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-users w-5"></i><span>Operarios & Vacaciones</span>
-                </button>
-                <button onclick="switchView('vehiculos')" id="nav-vehiculos" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-truck w-5"></i><span>Vehículos</span>
-                </button>
-                <button onclick="switchView('clientes')" id="nav-clientes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-building w-5"></i><span>Clientes</span>
-                </button>
-                <button onclick="switchView('gastos')" id="nav-gastos" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-receipt w-5"></i><span>Gastos</span>
-                </button>
-                <button onclick="switchView('catalogo')" id="nav-catalogo" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-cubes w-5"></i><span>Catálogo / Tarifas</span>
-                </button>
-                <button onclick="switchView('viabilidad')" id="nav-viabilidad" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-chart-line w-5"></i><span>Viabilidad</span>
-                </button>
-                <button onclick="switchView('ajustes')" id="nav-ajustes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
-                    <i class="fa-solid fa-gear w-5"></i><span>Ajustes & Copia</span>
-                </button>
+            <nav class="p-3 space-y-1 text-sm font-medium" id="app-nav">
+                <!-- Se carga dinámicamente según el usuario logueado -->
             </nav>
         </div>
 
-        <!-- User Footer & Role Switcher -->
+        <!-- User Footer & Logout -->
         <div class="p-4 border-t border-slate-800 bg-slate-900/50">
             <div class="flex items-center justify-between mb-2">
                 <div class="truncate">
-                    <p class="text-xs font-bold text-white">LLABRÉS POCOVÍ</p>
-                    <p class="text-[10px] text-slate-400 truncate">administracion@llabrespocovi.com</p>
+                    <p class="text-xs font-bold text-white truncate" id="current-user-name">Usuario</p>
+                    <p class="text-[10px] text-[#FACC15] font-semibold" id="current-user-role">Perfil</p>
                 </div>
-                <button onclick="toggleRole()" id="role-badge" class="px-2 py-1 bg-[#FACC15] text-slate-950 font-bold text-[10px] rounded uppercase tracking-wider cursor-pointer" title="Cambiar rol">Admin</button>
-            </div>
-            <div class="text-[10px] text-slate-400 bg-slate-800/80 p-2 rounded border border-slate-700/50 flex items-center justify-between">
-                <span id="role-text">Modo Administrador</span>
-                <i class="fa-solid fa-shield-halved text-[#FACC15]"></i>
+                <button onclick="logout()" class="px-2.5 py-1.5 bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white font-bold text-xs rounded transition flex items-center gap-1" title="Cerrar sesión">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
             </div>
         </div>
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50">
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50 text-slate-800">
         <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 shadow-sm">
             <div class="flex items-center space-x-4">
-                <h2 id="view-title" class="text-lg font-bold text-slate-800">Panel de Resumen y Control</h2>
+                <h2 id="view-title" class="text-lg font-bold text-slate-800">Panel de Control</h2>
             </div>
             <div class="flex items-center space-x-3">
-                <span class="text-xs text-slate-500 font-medium bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
-                    <i class="fa-solid fa-circle text-emerald-500 text-[8px] mr-1.5"></i> Sistema Activo
-                </span>
+                <span id="role-indicator" class="text-xs font-semibold px-3 py-1.5 rounded-full border"></span>
             </div>
         </header>
 
         <div id="main-content" class="flex-1 overflow-y-auto p-6">
-            <!-- Vista de Resumen Inicial -->
+            <!-- Vista Resumen -->
             <div id="view-resumen" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Obras Activas</p>
-                        <h3 class="text-2xl font-bold text-slate-800 mt-2" id="kpi-obras">0</h3>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Albaranes Pendientes</p>
-                        <h3 class="text-2xl font-bold text-amber-600 mt-2" id="kpi-albaranes">0 €</h3>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Facturado Mes</p>
-                        <h3 class="text-2xl font-bold text-emerald-600 mt-2" id="kpi-facturado">0 €</h3>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Vehículos en Flota</p>
-                        <h3 class="text-2xl font-bold text-slate-800 mt-2" id="kpi-vehiculos">0</h3>
-                    </div>
-                </div>
                 <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <h3 class="text-base font-bold text-slate-800 mb-2">Bienvenido al ERP de Llabrés Pocoví</h3>
-                    <p class="text-sm text-slate-600">Utiliza el menú lateral izquierdo para navegar entre los diferentes módulos (Obras, Albaranes, Facturas, Vehículos, etc.). Todo lo que guardes se almacenará de forma segura en tu navegador.</p>
+                    <h3 class="text-base font-bold text-slate-800 mb-2">Panel General de Gerencia</h3>
+                    <p class="text-sm text-slate-600">Consulta de estado general de la empresa, albaranes, horas y obras en curso.</p>
                 </div>
             </div>
 
-            <!-- Contenedores para las demás vistas -->
-            <div id="view-obras" class="hidden"></div>
-            <div id="view-albaranes" class="hidden"></div>
-            <div id="view-facturas" class="hidden"></div>
-            <div id="view-partes" class="hidden"></div>
-            <div id="view-operarios" class="hidden"></div>
-            <div id="view-vehiculos" class="hidden"></div>
-            <div id="view-clientes" class="hidden"></div>
-            <div id="view-gastos" class="hidden"></div>
-            <div id="view-catalogo" class="hidden"></div>
-            <div id="view-viabilidad" class="hidden"></div>
-            <div id="view-ajustes" class="hidden"></div>
+            <!-- Vista Albaranes (Subir por foto o manual) -->
+            <div id="view-albaranes" class="hidden space-y-4">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-base font-bold text-slate-800">Albaranes de Obra (Registro por Foto o Manual)</h3>
+                        <button onclick="alert('Abriendo formulario de nuevo albarán...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2 rounded-lg font-bold text-xs hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-camera mr-1"></i> Subir Foto / Nuevo Albarán
+                        </button>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Aquí puedes registrar albaranes nuevos o adjuntar una fotografía directa desde el móvil para que quede guardada al instante asociada a tu usuario.</p>
+                    <div class="border border-dashed border-slate-300 rounded-lg p-6 text-center bg-slate-50">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-700">Arrastra una foto del albarán o haz clic para seleccionarla</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Partes de Horas -->
+            <div id="view-partes" class="hidden space-y-4">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-base font-bold text-slate-800">Mis Partes de Horas y Tareas</h3>
+                        <button onclick="alert('Guardando parte de horas...')" class="bg-[#0F1410] text-[#FACC15] px-4 py-2 rounded-lg font-bold text-xs hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Registrar Horas de Hoy
+                        </button>
+                    </div>
+                    <p class="text-sm text-slate-600">Anota tus horas trabajadas, máquina utilizada y obra correspondiente.</p>
+                </div>
+            </div>
+
+            <!-- Vista Administración Global (Noelia / Jefe) -->
+            <div id="view-general" class="hidden space-y-4">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-800 mb-2">Gestión Integral (Obras, Clientes, Facturación y Flota)</h3>
+                    <p class="text-sm text-slate-600">Módulo completo de administración de Transportes y Excavaciones Llabrés Pocoví.</p>
+                </div>
+            </div>
         </div>
     </main>
 
     <script>
+        // Definición de perfiles y contraseñas
+        const usersData = {
+            noelia: { name: 'Noelia', role: 'Administración (Total)', type: 'admin', pass: 'admin' },
+            jefe: { name: 'Gerencia / Jefe', role: 'Consulta (Solo Lectura)', type: 'jefe', pass: 'ver' },
+            antonio_ramis: { name: 'Antonio Ramis Nadal', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            pedro_cantero: { name: 'Pedro Cantero Medina', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            jean_gbayoro: { name: 'Jean Gbayoro', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            joan_didad: { name: 'Joan Didad Orell M.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            junior: { name: 'Junior', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            marcell: { name: 'Marcell', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            marck: { name: 'Marck', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            bartolome: { name: 'Bartolomé Diego P.G.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            antonio_coll: { name: 'Antonio Coll Regis', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            juan_david: { name: 'Juan David León Z.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            francisco_torrens: { name: 'Francisco Torrens S.', role: 'Operario / Conductor', type: 'operario', pass: '1234' },
+            carlos_olivares: { name: 'Carlos Olivares', role: 'Operario / Conductor', type: 'operario', pass: '1234' }
+        };
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const userKey = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+            const userData = usersData[userKey];
+
+            if (userData && pass === userData.pass) {
+                document.getElementById('login-screen').style.display = 'none';
+                initSession(userKey, userData);
+            } else {
+                alert('Contraseña incorrecta. (La contraseña por defecto para operarios es 1234)');
+            }
+        }
+
+        function initSession(userKey, userData) {
+            const nav = document.getElementById('app-nav');
+            const nameEl = document.getElementById('current-user-name');
+            const roleEl = document.getElementById('current-user-role');
+            const indicator = document.getElementById('role-indicator');
+            
+            nameEl.innerText = userData.name;
+            roleEl.innerText = userData.role;
+            nav.innerHTML = '';
+
+            if (userData.type === 'operario') {
+                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-amber-50 text-amber-700 border-amber-200';
+                indicator.innerHTML = '<i class="fa-solid fa-user text-[8px] mr-1.5"></i> Panel Operario';
+                
+                nav.innerHTML = `
+                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                        <i class="fa-solid fa-camera w-5"></i><span>Subir Albarán (Foto)</span>
+                    </button>
+                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-clock w-5"></i><span>Mis Partes de Horas</span>
+                    </button>
+                `;
+                switchView('albaranes');
+            } else if (userData.type === 'admin') {
+                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+                indicator.innerHTML = '<i class="fa-solid fa-shield-halved text-[8px] mr-1.5"></i> Administradora';
+                
+                nav.innerHTML = `
+                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                        <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen</span>
+                    </button>
+                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-truck-fast w-5"></i><span>Albaranes Globales</span>
+                    </button>
+                    <button onclick="switchView('partes')" id="nav-partes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-clock w-5"></i><span>Partes de Horas</span>
+                    </button>
+                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-building w-5"></i><span>Obras, Clientes y Facturas</span>
+                    </button>
+                `;
+                switchView('resumen');
+            } else if (userData.type === 'jefe') {
+                indicator.className = 'text-xs font-semibold px-3 py-1.5 rounded-full border bg-blue-50 text-blue-700 border-blue-200';
+                indicator.innerHTML = '<i class="fa-solid fa-eye text-[8px] mr-1.5"></i> Modo Consulta';
+                
+                nav.innerHTML = `
+                    <button onclick="switchView('resumen')" id="nav-resumen" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg bg-[#FACC15]/15 text-[#FACC15] font-semibold transition">
+                        <i class="fa-solid fa-chart-pie w-5"></i><span>Resumen General</span>
+                    </button>
+                    <button onclick="switchView('albaranes')" id="nav-albaranes" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-truck-fast w-5"></i><span>Ver Albaranes</span>
+                    </button>
+                    <button onclick="switchView('general')" id="nav-general" class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-slate-300">
+                        <i class="fa-solid fa-file-invoice-dollar w-5"></i><span>Consultar Facturas y Obras</span>
+                    </button>
+                `;
+                switchView('resumen');
+            }
+        }
+
         function switchView(viewName) {
-            const views = ['resumen', 'obras', 'albaranes', 'facturas', 'partes', 'operarios', 'vehiculos', 'clientes', 'gastos', 'catalogo', 'viabilidad', 'ajustes'];
-            views.forEach(v => {
+            ['resumen', 'albaranes', 'partes', 'general'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 const nav = document.getElementById('nav-' + v);
                 if (el) el.classList.add('hidden');
@@ -167,11 +264,10 @@
                 targetNav.classList.add('bg-[#FACC15]/15', 'text-[#FACC15]', 'font-semibold');
             }
         }
-        let currentRole = 'admin';
-        function toggleRole() {
-            currentRole = currentRole === 'admin' ? 'operario' : 'admin';
-            document.getElementById('role-badge').innerText = currentRole === 'admin' ? 'Admin' : 'Operario';
-            document.getElementById('role-text').innerText = currentRole === 'admin' ? 'Modo Administrador' : 'Modo Operario / Conductor';
+
+        function logout() {
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('login-pass').value = '';
         }
     </script>
 </body>
